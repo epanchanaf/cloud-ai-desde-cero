@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 01 — ¿Qué es cloud computing? · Cloud AI</title><link rel="stylesheet" href="../styles.css"></head><body><header class="top"><div class="shell"><a class="brand" href="../index.html">← Cloud AI desde cero</a><span class="badge">Fundamentos · Tema 01</span></div></header><main><section class="hero"><div class="shell"><p class="eyebrow">Lección 01 · 40–50 minutos · Sin coste</p><h1>¿Qué es cloud computing?</h1><p class="sub">Reconoce el modelo de nube, distingue dónde se ejecuta una app y conecta el concepto con la IA.</p></div></section><div class="shell layout"><aside class="toc" aria-label="Índice"><strong>En esta lección</strong><a href="#seccion-1">1. Comencemos con algo que ya conoces</a><a href="#seccion-2">2. Qué significa computación en la nube</a><a href="#seccion-3">3. Cinco características esenciales según NIST</a><a href="#seccion-4">4. Arquitectura simplificada</a><a href="#seccion-5">5. Comparación: infraestructura propia y nube pública</a><a href="#seccion-6">6. Qué relación hay con Cloud AI</a><a href="#seccion-7">7. Ejercicio práctico (sin proveedor ni gasto)</a><a href="#seccion-8">8. Preguntas de comprensión (responde sin consultar el texto)</a><a href="#seccion-9">Siguiente tema</a><a href="#seccion-10">Fuentes oficiales</a><a href="#laboratorio">↓ Proyecto práctico</a></aside><article class="article"><p><strong>Pregunta guía:</strong> ¿Dónde se ejecuta realmente una aplicación cuando usa la nube?</p>
+<p><strong>Objetivo:</strong> poder explicar qué es cloud computing, reconocer sus cinco características fundamentales y distinguir qué se ejecuta en el dispositivo de lo que ocurre en un servicio remoto.</p>
+<p><strong>Duración sugerida:</strong> 40–50 minutos (15 teoría, 15 ejercicio, 10–20 preguntas y preparación de reel). Sin facturación, cuenta de Google Cloud ni despliegue.</p>
+<h2 id="seccion-1">1. Comencemos con algo que ya conoces</h2>
+<p>Imagina una app de gastos ficticia. Si registras un café de $4, puedes guardar ese registro en una base de datos del teléfono incluso sin conexión. Si quieres compartir ese gasto con otra persona que tiene otra cuenta, necesitas un mecanismo para sincronizar los registros. Un backend remoto puede autenticar las cuentas, verificar permisos y guardar los datos compartidos.</p>
+<p>La interfaz sigue ejecutándose en el teléfono. La API y la base de datos remota pueden ejecutarse en recursos de nube. Ambos pueden coexistir: la nube no obliga a trasladar todo el procesamiento ni todos los datos.</p>
+<h2 id="seccion-2">2. Qué significa computación en la nube</h2>
+<p>Cloud computing es un modelo que permite consumir recursos informáticos configurables de un conjunto compartido mediante una red, bajo demanda, y aprovisionar o liberar capacidad con rapidez, sin gestionar manualmente la infraestructura física para cada solicitud. En la nube pública, el proveedor opera la infraestructura física; una nube privada puede ser operada por la propia organización.</p>
+<p>Esos recursos incluyen:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Recurso</th><th scope="col">Qué hace</th><th scope="col">Ejemplo de aplicación</th></tr></thead><tbody><tr><td>Cómputo (compute)</td><td>Ejecuta instrucciones y procesa solicitudes</td><td>Ejecutar una API NestJS o servir un modelo de IA</td></tr><tr><td>Almacenamiento (storage)</td><td>Conserva archivos u objetos</td><td>Guardar imágenes, documentos o archivos del modelo</td></tr><tr><td>Redes (networking)</td><td>Conecta dispositivos y servicios</td><td>Entregar solicitudes de la app a una API</td></tr><tr><td>Bases de datos</td><td>Organiza y consulta datos</td><td>Guardar gastos compartidos, cuentas o registros</td></tr><tr><td>Plataformas y servicios</td><td>Abstraen parte de la infraestructura</td><td>Desplegar un contenedor o consumir una API de un modelo</td></tr></tbody></table></div>
+<p><strong>Importante:</strong> detrás de la nube sí hay centros de datos, servidores, discos, energía, refrigeración y redes físicas. En una nube pública el proveedor opera esa infraestructura; el desarrollador selecciona servicios y los configura. Internet es normalmente el canal de acceso, no la nube misma. Una nube también puede tener conectividad privada.</p>
+<h3>Un servidor remoto no es necesariamente cloud</h3>
+<p>Si ejecutas un servidor web en una computadora de tu casa y lo expones a Internet, tienes un servicio remoto. No basta con que sea accesible por la red para caracterizarlo como nube. El modelo de nube se distingue, además, por el autoservicio, los recursos agrupados, la elasticidad y la medición del uso.</p>
+<h2 id="seccion-3">3. Cinco características esenciales según NIST</h2>
+<ol>
+<li><strong>Autoservicio bajo demanda (on-demand self-service):</strong> aprovisionar recursos sin requerir intervención manual del proveedor en cada solicitud. Ejemplo: solicitar capacidad de cómputo mediante consola o API.</li>
+<li><strong>Acceso amplio por red (broad network access):</strong> acceder mediante mecanismos de red desde clientes diversos. Puede ser por Internet o una red privada, con los controles adecuados.</li>
+<li><strong>Agrupación de recursos (resource pooling):</strong> el proveedor gestiona un conjunto de recursos y los asigna dinámicamente; la aplicación usa una porción lógica de esa capacidad. Los servicios necesitan aislamiento y controles de seguridad.</li>
+<li><strong>Elasticidad rápida (rapid elasticity):</strong> aumentar o reducir capacidad según la necesidad. Si llega un pico de solicitudes, un servicio preparado para escalar puede usar más instancias y reducirlas cuando baja la carga. No es un comportamiento universal de cada servicio ni una garantía de capacidad ilimitada.</li>
+<li><strong>Servicio medido (measured service):</strong> el uso se mide, supervisa y reporta (tiempo, solicitudes, capacidad o transferencia, por ejemplo). Dependiendo del producto, ese consumo y los recursos reservados influyen en el precio. No todos los servicios se facturan igual.</li>
+</ol>
+<p>La diferencia entre <strong>escalabilidad</strong> y <strong>elasticidad</strong>: escalabilidad significa soportar más trabajo aumentando capacidad; elasticidad implica ajustarla dinámicamente a la demanda, aumentando o reduciendo. El ajuste puede requerir configuración, límites y una arquitectura que lo soporte.</p>
+<h2 id="seccion-4">4. Arquitectura simplificada</h2>
+<pre class="codebox"><code>   SIN COMPARTIR                      COMPARTIR (ejemplo)
+   Usuario / App                      Usuario / App
+         │                                   │
+   SQLite del teléfono              HTTPS + autenticación
+   (no requiere red)                         │
+                                     API en la nube
+                                             │
+                                     BD de registros compartidos
+                                             │
+                                     Otra cuenta autorizada</code></pre>
+<p>La flecha que sale del teléfono distingue un camino remoto, no prueba que todo lo remoto sea cloud. En un despliegue de nube auténtico también importan las características del apartado 3. En este ejemplo compartimos un registro ficticio, no dinero, ni enviamos datos reales.</p>
+<h2 id="seccion-5">5. Comparación: infraestructura propia y nube pública</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Infraestructura propia tradicional</th><th scope="col">Nube pública</th></tr></thead><tbody><tr><td>Adquieres y mantienes hardware</td><td>Consumes servicios del proveedor</td></tr><tr><td>Planificas capacidad disponible</td><td>Puedes ajustar capacidad según producto y configuración</td></tr><tr><td>Operas espacio físico, energía y hardware</td><td>El proveedor gestiona la infraestructura física</td></tr><tr><td>Costes de inversión, mantenimiento y operación</td><td>Costes de consumo, capacidad, conectividad y servicios</td></tr><tr><td>Control directo del entorno</td><td>Control y responsabilidad dependen del servicio elegido</td></tr></tbody></table></div>
+<p>La nube no elimina tus responsabilidades. La seguridad es una responsabilidad compartida cuyo reparto depende del servicio contratado. Como desarrollador aún debes proteger tus datos, configurar permisos, revisar el comportamiento de la aplicación, vigilar la disponibilidad y estimar costes. Tampoco asegura ser más económica para todos los casos: depende del uso, los requisitos y la arquitectura.</p>
+<h2 id="seccion-6">6. Qué relación hay con Cloud AI</h2>
+<p>Un modelo de IA necesita recursos para ejecutar inferencia: cómputo, memoria, almacenamiento de pesos y, en ciertos casos, aceleradores. Si ejecuta la inferencia directamente en un teléfono hablamos de IA local (on-device); si una app envía una solicitud a un modelo servido en la nube, el cómputo de esa inferencia es remoto.</p>
+<p>Un mismo producto puede combinar ambos caminos. No existe una opción siempre mejor: latencia, privacidad, funcionamiento sin conexión, coste, calidad y capacidad del dispositivo influyen en la decisión. En lecciones posteriores estudiaremos Gemini, Gemma y servicios específicos.</p>
+<h2 id="seccion-7">7. Ejercicio práctico (sin proveedor ni gasto)</h2>
+<ol>
+<li>Dibuja dos caminos del ejemplo del café de $4: registro local y registro compartido. Etiqueta dónde se ejecuta la lógica, dónde se guardan los datos y qué flechas requieren conectividad.</li>
+<li>Compara una API local, un servidor propio accesible por Internet y un servicio de nube. Para cada uno identifica quién gestiona la infraestructura física, cómo se aprovisiona capacidad, cómo cambia esa capacidad y cómo se registra el consumo.</li>
+<li>Imagina una API que recibe 1.000 solicitudes en un minuto (escenario ficticio, no resultado medido). Explica qué decisiones tendrías que tomar para soportar este pico en infraestructura propia y en un servicio gestionado con escalado. No supongas que el escalado es automático, instantáneo o gratis en cualquier configuración.</li>
+<li>Dibuja una app móvil con dos rutas de inferencia: modelo local y modelo servido por un backend remoto. ¿Qué ocurre si se pierde la conexión? No atribuyas conectividad offline al modelo remoto.</li>
+<li>Escribe una explicación en tus palabras de 3–4 frases: qué es la nube, qué la distingue de un servidor remoto y por qué importa para Cloud AI.</li>
+</ol>
+<p><strong>Evidencia:</strong> conserva tu diagrama y la explicación; si se realizaron únicamente dibujos y razonamiento, registra eso, no un despliegue ni un benchmark.</p>
+<h2 id="seccion-8">8. Preguntas de comprensión (responde sin consultar el texto)</h2>
+<ol>
+<li>¿Por qué no basta con que un servidor esté conectado a Internet para llamarlo cloud computing?</li>
+<li>Si una app móvil consulta una API de nube, ¿qué partes pueden seguir ejecutándose localmente?</li>
+<li>Describe con un ejemplo la diferencia entre escalabilidad y elasticidad.</li>
+<li>¿Qué significa un servicio medido? ¿Implica que todos los servicios cobran solo por petición?</li>
+<li>Si el proveedor opera la infraestructura física, ¿de quién es la responsabilidad de configurar los permisos de los datos de la aplicación?</li>
+<li>¿Qué diferencia hay entre un modelo ejecutado en un teléfono y uno servido en la nube? ¿Qué sucede al perder conectividad?</li>
+</ol>
+<h2 id="seccion-9">Siguiente tema</h2>
+<p>Nube pública, privada e híbrida.</p>
+<h2 id="seccion-10">Fuentes oficiales</h2>
+<ul>
+<li><a href="https://cloud.google.com/learn/what-is-cloud-computing?hl=es-419">Google Cloud: ¿Qué es la computación en la nube?</a>, consultado el 26/12/2026.</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145 (2011): The NIST Definition of Cloud Computing</a>, consultado el 26/12/2026. Referencia conceptual de las cinco características; no es una guía de productos Google.</li>
+</ul>
+<ul>
+<li><a href="https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate">Google Cloud: responsabilidades compartidas y destino compartido</a>, consultado el 26/12/2026.</li>
+</ul><section class="practice" id="laboratorio"><h2>Proyecto práctico descargable</h2><p>Ejecuta una simulación local de datos del dispositivo y respuesta de un servicio HTTP. Sin cuenta Google Cloud, sin facturación y sin datos propios.</p><a class="action" href="../descargas/01-local-vs-remoto.zip">Descargar demo Python y guía (.zip)</a></section></article></div></main><footer class="footer"><div class="shell">Edgardo Panchana · Material educativo independiente.</div></footer></body></html>
