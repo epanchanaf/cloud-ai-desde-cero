@@ -1,1 +1,81 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud AI desde cero · Ruta de aprendizaje</title><link rel="stylesheet" href="styles.css"></head><body><header class="top"><div class="shell"><a class="brand" href="index.html">Cloud AI desde cero</a><span class="badge">Aprender · practicar · compartir</span></div></header><main><section class="hero"><div class="shell"><p class="eyebrow">Ruta de aprendizaje · Edgardo Panchana</p><h1>Cloud AI, de los fundamentos a la práctica.</h1><p class="sub">Una lección a la vez: entiende la infraestructura, aprende a crear aplicaciones de IA y comparte lo que puedas demostrar. Material educativo independiente; no es un programa oficial de Google.</p></div></section><section class="shell" aria-label="Lecciones"><a class="card" href="lecciones/01-que-es-cloud.html"><span class="eyebrow">Lección 01 · Fundamentos · 40–50 min</span><h2>¿Qué es cloud computing?</h2><p>Qué es la nube, sus cinco características, qué ocurre en el dispositivo y qué ocurre en un servicio remoto. Incluye ejercicio y código de ejemplo local.</p><strong>Comenzar la lección →</strong></a><a class="card" href="lecciones/02-modelos-nube.html"><span class="eyebrow">Lección 02 · Fundamentos · 45–55 min</span><h2>Nube pública, privada e híbrida</h2><p>Compara modelos de despliegue con ejemplos de Google Cloud, aprende dónde ubicar datos y servicios e incluye una simulación práctica sin coste.</p><strong>Comenzar la lección →</strong></a><p class="sub">Las demás lecciones se incorporarán conforme avance la ruta.</p></section></main><footer class="footer"><div class="shell">Edgardo Panchana · Material educativo de la ruta Cloud AI.</div></footer></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cloud AI desde cero · Edgardo Panchana</title>
+  <meta name="description" content="Ruta de aprendizaje independiente con lecciones sobre Google Cloud, ejemplos de IA y ejercicios locales en Python.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="site.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#inicio"><img src="assets/mark.svg" width="42" height="35" alt="">Cloud AI desde cero</a>
+    <button class="round toggle" aria-controls="navigation" aria-expanded="false" aria-label="Abrir menú"><svg class="menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    <nav id="navigation" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#lecciones">Lecciones</a>
+      <a href="#practicas">Prácticas</a>
+      <a class="mobile-profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <button class="round theme" aria-label="Cambiar tema"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+    <a class="button profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<main id="contenido">
+<section class="shell hero" aria-labelledby="course">
+  <div>
+    <p class="hello">Ruta de aprendizaje</p>
+    <h1 id="course">Cloud AI <span>desde cero.</span></h1>
+    <p class="author">Por Edgardo Panchana</p>
+    <p class="intro">Aprende cómo funciona la nube y cómo crear aplicaciones de IA con ejemplos de Google Cloud y prácticas en tu equipo.</p>
+    <div class="actions">
+      <a class="button primary" href="lecciones/01-que-es-cloud.html">Empezar la ruta <svg class="right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="text-button" href="#lecciones">Ver lecciones <svg class="down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </div>
+  <img src="assets/cloud.svg" width="560" height="520" alt="">
+</section>
+<section id="lecciones" class="shell block" aria-labelledby="lessons-title">
+  <h2 id="lessons-title">Lecciones</h2>
+  <div class="cards">
+    <a class="card" href="lecciones/01-que-es-cloud.html">
+      <img src="assets/computing.svg" width="510" height="220" alt="">
+      <p class="label">Lección 01 · 40–50 min</p>
+      <h3>¿Qué es cloud computing? <svg class="right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+      <p>Descubre cómo funciona la computación en la nube y qué partes de una aplicación se ejecutan en tu dispositivo.</p>
+    </a>
+    <a class="card" href="lecciones/02-modelos-nube.html">
+      <img src="assets/models.svg" width="510" height="220" alt="">
+      <p class="label">Lección 02 · 45–55 min</p>
+      <h3>Nube pública, privada e híbrida <svg class="right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+      <p>Compara tres modelos de nube y decide dónde alojar los datos y los servicios de una aplicación de IA.</p>
+    </a>
+  </div>
+  <p class="note">Agregaré nuevas lecciones a medida que avance en la ruta.</p>
+</section>
+<section id="practicas" class="shell block" aria-labelledby="labs-title">
+  <h2 id="labs-title">Prácticas en Python</h2>
+  <p class="intro">Cada descarga incluye el código y una guía para ejecutar la simulación en tu equipo. Puedes practicar sin cuenta de Google Cloud y sin coste.</p>
+  <ul class="labs">
+    <li>
+      <div><p class="label">Lección 01</p><h3>Datos locales y servicios remotos</h3></div>
+      <a class="button" href="descargas/01-local-vs-remoto.zip" download aria-label="Descargar ZIP de la lección 01"><svg class="download" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Descargar ZIP</a>
+    </li>
+    <li>
+      <div><p class="label">Lección 02</p><h3>Simulador de modelos de nube</h3></div>
+      <a class="button" href="descargas/02-modelos-nube.zip" download aria-label="Descargar ZIP de la lección 02"><svg class="download" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Descargar ZIP</a>
+    </li>
+  </ul>
+</section>
+</main>
+<footer class="shell">
+  <div><a href="https://epanchanaf.github.io/">Edgardo Panchana</a><p>Material educativo independiente, sin afiliación oficial con Google.</p></div>
+  <a class="text-button" href="#inicio">Volver arriba <svg class="up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 220" fill="none">
+  <rect width="510" height="220" rx="26" fill="#dff5e7"/>
+  <circle cx="262" cy="111" r="87" fill="#b9ebcb"/>
+  <path d="M190 137V87H320V137" stroke="#137333" stroke-width="5" stroke-dasharray="6 9" stroke-linecap="round"/>
+  <path fill="#34a853" d="M212 105a24 24 0 0 1 0-48 41 41 0 0 1 80 5 22 22 0 0 1 0 43Z"/>
+  <g stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M235 65h36l-9-9m11 26h-36l9 9"/>
+  </g>
+  <g fill="#137333">
+    <rect x="137" y="124" width="104" height="30" rx="8"/>
+    <rect x="137" y="158" width="104" height="30" rx="8"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="153" cy="139" r="4"/><circle cx="153" cy="173" r="4"/>
+    <path d="M195 136h31v6h-31zM195 170h31v6h-31z"/>
+  </g>
+  <path d="M321 106q24 14 43 14 0 48-43 71-43-23-43-71 19 0 43-14Z" fill="#4285f4"/>
+  <path d="m303 147 12 12 23-25" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="137" cy="78" r="10" fill="#fbbc04"/>
+  <path d="M363 38q3 19 22 22-19 3-22 22-3-19-22-22 19-3 22-22" fill="#34a853"/>
+</svg>

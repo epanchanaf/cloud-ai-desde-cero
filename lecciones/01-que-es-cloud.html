@@ -1,4 +1,50 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 01 — ¿Qué es cloud computing? · Cloud AI</title><link rel="stylesheet" href="../styles.css"></head><body><header class="top"><div class="shell"><a class="brand" href="../index.html">← Cloud AI desde cero</a><span class="badge">Fundamentos · Tema 01</span></div></header><main><section class="hero"><div class="shell"><p class="eyebrow">Lección 01 · 40–50 minutos · Sin coste</p><h1>¿Qué es cloud computing?</h1><p class="sub">Reconoce el modelo de nube, distingue dónde se ejecuta una app y conecta el concepto con la IA.</p></div></section><div class="shell layout"><aside class="toc" aria-label="Índice"><strong>En esta lección</strong><a href="#seccion-1">1. Comencemos con algo que ya conoces</a><a href="#seccion-2">2. Qué significa computación en la nube</a><a href="#seccion-3">3. Cinco características esenciales según NIST</a><a href="#seccion-4">4. Arquitectura simplificada</a><a href="#seccion-5">5. Comparación: infraestructura propia y nube pública</a><a href="#seccion-6">6. Qué relación hay con Cloud AI</a><a href="#seccion-7">7. Ejercicio práctico (sin proveedor ni gasto)</a><a href="#seccion-8">8. Preguntas de comprensión (responde sin consultar el texto)</a><a href="#seccion-9">Siguiente tema</a><a href="#seccion-10">Fuentes oficiales</a><a href="#laboratorio">↓ Proyecto práctico</a></aside><article class="article"><p><strong>Pregunta guía:</strong> ¿Dónde se ejecuta realmente una aplicación cuando usa la nube?</p>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lección 01 · ¿Qué es cloud computing? · Cloud AI desde cero</title>
+  <meta name="description" content="Descubre cómo funciona la computación en la nube y qué partes de una aplicación se ejecutan en tu dispositivo.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="preload" href="../assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html#inicio"><img src="../assets/mark.svg" width="42" height="35" alt="">Cloud AI desde cero</a>
+    <button class="round toggle" aria-controls="navigation" aria-expanded="false" aria-label="Abrir menú"><svg class="menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    <nav id="navigation" aria-label="Principal">
+      <a href="../index.html#inicio">Inicio</a>
+      <a href="../index.html#lecciones">Lecciones</a>
+      <a href="../index.html#practicas">Prácticas</a>
+      <a class="mobile-profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <button class="round theme" aria-label="Cambiar tema"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+    <a class="button profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<main id="contenido">
+<section class="shell lesson-hero">
+  <div>
+    <a class="back-link" href="../index.html#lecciones"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Lecciones</a>
+    <p class="label">Lección 01 · Fundamentos · 40–50 min</p>
+    <h1>¿Qué es cloud computing?</h1>
+    <p class="intro">Descubre cómo funciona la computación en la nube y qué partes de una aplicación se ejecutan en tu dispositivo.</p>
+    <a class="button" href="#laboratorio">Ir a la práctica <svg class="down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <img src="../assets/computing.svg" width="510" height="220" alt="">
+</section>
+<div class="shell layout">
+  <aside class="toc" aria-label="Índice">
+    <details open>
+      <summary>En esta lección</summary>
+      <a href="#seccion-1">1. Comencemos con algo que ya conoces</a><a href="#seccion-2">2. Qué significa computación en la nube</a><a href="#seccion-3">3. Cinco características esenciales según NIST</a><a href="#seccion-4">4. Arquitectura simplificada</a><a href="#seccion-5">5. Comparación: infraestructura propia y nube pública</a><a href="#seccion-6">6. Qué relación hay con Cloud AI</a><a href="#seccion-7">7. Ejercicio práctico (sin proveedor ni gasto)</a><a href="#seccion-8">8. Preguntas de comprensión (responde sin consultar el texto)</a><a href="#seccion-9">Siguiente tema</a><a href="#seccion-10">Fuentes oficiales</a><a href="#laboratorio">Proyecto práctico</a>
+    </details>
+  </aside>
+  <article class="article"><p><strong>Pregunta guía:</strong> ¿Dónde se ejecuta realmente una aplicación cuando usa la nube?</p>
 <p><strong>Objetivo:</strong> poder explicar qué es cloud computing, reconocer sus cinco características fundamentales y distinguir qué se ejecuta en el dispositivo de lo que ocurre en un servicio remoto.</p>
 <p><strong>Duración sugerida:</strong> 40–50 minutos (15 teoría, 15 ejercicio, 10–20 preguntas y preparación de reel). Sin facturación, cuenta de Google Cloud ni despliegue.</p>
 <h2 id="seccion-1">1. Comencemos con algo que ya conoces</h2>
@@ -65,4 +111,13 @@
 </ul>
 <ul>
 <li><a href="https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate">Google Cloud: responsabilidades compartidas y destino compartido</a>, consultado el 26/12/2026.</li>
-</ul><section class="practice" id="laboratorio"><h2>Proyecto práctico descargable</h2><p>Ejecuta una simulación local de datos del dispositivo y respuesta de un servicio HTTP. Sin cuenta Google Cloud, sin facturación y sin datos propios.</p><a class="action" href="../descargas/01-local-vs-remoto.zip">Descargar demo Python y guía (.zip)</a></section></article></div></main><footer class="footer"><div class="shell">Edgardo Panchana · Material educativo independiente.</div></footer></body></html>
+</ul><section class="practice" id="laboratorio"><h2>Proyecto práctico descargable</h2><p>Ejecuta una simulación local de datos del dispositivo y respuesta de un servicio HTTP. Sin cuenta Google Cloud, sin facturación y sin datos propios.</p><a class="action" href="../descargas/01-local-vs-remoto.zip">Descargar demo Python y guía (.zip)</a></section></article>
+</div>
+<div class="shell pagination"><a class="text-button" href="../index.html#lecciones"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Todas las lecciones</a><a class="button" href="02-modelos-nube.html">Siguiente lección <svg class="right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</main>
+<footer class="shell">
+  <div><a href="https://epanchanaf.github.io/">Edgardo Panchana</a><p>Material educativo independiente, sin afiliación oficial con Google.</p></div>
+  <a class="text-button" href="#inicio">Volver arriba <svg class="up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</body>
+</html>

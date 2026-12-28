@@ -1,8 +1,50 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 02 — Nube pública, privada e híbrida · Cloud AI</title><meta name="description" content="Aprende a distinguir los modelos de despliegue y diseñar una aplicación Cloud AI con Google Cloud. Incluye laboratorio local."><link rel="stylesheet" href="../styles.css"></head><body>
-<header class="top"><div class="shell"><a class="brand" href="../index.html">← Cloud AI desde cero</a><span class="badge">Fundamentos · Tema 02</span></div></header>
-<main><section class="hero"><div class="shell"><p class="eyebrow">Lección 02 · 45–55 minutos · Sin coste</p><h1>Nube pública, privada e híbrida</h1><p class="sub">Aprende dónde ubicar tus cargas de trabajo y qué decisiones tomar con Google Cloud.</p></div></section>
-<div class="shell layout"><aside class="toc" aria-label="Índice"><strong>En esta lección</strong><a href="#modelo">1. Modelos de despliegue</a><a href="#publica">2. Nube pública</a><a href="#privada">3. Nube privada</a><a href="#hibrida">4. Nube híbrida y multinube</a><a href="#comparar">5. Comparación</a><a href="#cloud-ai">6. Ejemplo Google Cloud AI</a><a href="#laboratorio">7. Proyecto práctico</a><a href="#preguntas">8. Autoevaluación</a><a href="#fuentes">9. Fuentes oficiales</a></aside>
-<article class="article"><p><strong>Pregunta guía:</strong> ¿Dónde deberían ejecutarse los servicios de una aplicación de IA y dónde deberían quedar sus datos?</p><p><strong>Objetivo:</strong> distinguir modelos de despliegue, reconocer sus ventajas y límites, y justificar una arquitectura para una aplicación ficticia con servicios de Google Cloud.</p><p><strong>Duración:</strong> 20 minutos de teoría, 20 de laboratorio, 5–15 de autoevaluación. No necesitas cuenta, tarjeta ni facturación de Google Cloud para esta práctica.</p>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lección 02 · Nube pública, privada e híbrida · Cloud AI desde cero</title>
+  <meta name="description" content="Compara tres modelos de nube y decide dónde alojar los datos y los servicios de una aplicación de IA.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="preload" href="../assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html#inicio"><img src="../assets/mark.svg" width="42" height="35" alt="">Cloud AI desde cero</a>
+    <button class="round toggle" aria-controls="navigation" aria-expanded="false" aria-label="Abrir menú"><svg class="menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    <nav id="navigation" aria-label="Principal">
+      <a href="../index.html#inicio">Inicio</a>
+      <a href="../index.html#lecciones">Lecciones</a>
+      <a href="../index.html#practicas">Prácticas</a>
+      <a class="mobile-profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <button class="round theme" aria-label="Cambiar tema"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+    <a class="button profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<main id="contenido">
+<section class="shell lesson-hero">
+  <div>
+    <a class="back-link" href="../index.html#lecciones"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Lecciones</a>
+    <p class="label">Lección 02 · Fundamentos · 45–55 min</p>
+    <h1>Nube pública, privada e híbrida</h1>
+    <p class="intro">Compara tres modelos de nube y decide dónde alojar los datos y los servicios de una aplicación de IA.</p>
+    <a class="button" href="#laboratorio">Ir a la práctica <svg class="down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <img src="../assets/models.svg" width="510" height="220" alt="">
+</section>
+<div class="shell layout">
+  <aside class="toc" aria-label="Índice">
+    <details open>
+      <summary>En esta lección</summary>
+      <a href="#modelo">1. Modelos de despliegue</a><a href="#publica">2. Nube pública</a><a href="#privada">3. Nube privada</a><a href="#hibrida">4. Nube híbrida y multinube</a><a href="#comparar">5. Comparación</a><a href="#cloud-ai">6. Ejemplo Google Cloud AI</a><a href="#laboratorio">7. Proyecto práctico</a><a href="#preguntas">8. Autoevaluación</a><a href="#fuentes">9. Fuentes oficiales</a>
+    </details>
+  </aside>
+  <article class="article"><p><strong>Pregunta guía:</strong> ¿Dónde deberían ejecutarse los servicios de una aplicación de IA y dónde deberían quedar sus datos?</p><p><strong>Objetivo:</strong> distinguir modelos de despliegue, reconocer sus ventajas y límites, y justificar una arquitectura para una aplicación ficticia con servicios de Google Cloud.</p><p><strong>Duración:</strong> 20 minutos de teoría, 20 de laboratorio, 5–15 de autoevaluación. No necesitas cuenta, tarjeta ni facturación de Google Cloud para esta práctica.</p>
 <h2 id="modelo">1. Modelos de despliegue</h2>
 <p>En la <a href="01-que-es-cloud.html">lección 01</a> vimos qué hace que un entorno sea cloud. Hoy nos interesa a quién se ofrecen sus recursos y cómo se combinan entornos. NIST define cuatro modalidades: pública, privada, comunitaria e híbrida. Nos centraremos en las tres habituales en esta ruta y en ejemplos de Google Cloud. El modelo comunitario reserva una infraestructura de nube a un conjunto de organizaciones con necesidades comunes.</p>
 <p>El modelo de despliegue no equivale al modelo de servicio (IaaS, PaaS o SaaS), ni se decide únicamente por si la conexión sale a Internet. Una aplicación puede tener componentes repartidos en distintos entornos.</p>
@@ -65,4 +107,13 @@
 <p><strong>Siguiente tema:</strong> IaaS, PaaS, SaaS y serverless, con ejemplos de Google Cloud.</p>
 <h2 id="fuentes">9. Fuentes oficiales</h2>
 <ul><li><a href="https://cloud.google.com/learn/what-is-public-cloud?hl=es-419">Google Cloud: nube pública</a>.</li><li><a href="https://cloud.google.com/learn/what-is-hybrid-cloud?hl=es-419">Google Cloud: nube híbrida</a>.</li><li><a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145: definición y modelos de despliegue</a>.</li><li><a href="https://cloud.google.com/distributed-cloud">Google Distributed Cloud</a>.</li><li><a href="https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run">Google Cloud: Cloud Run</a>.</li><li><a href="https://cloud.google.com/vpn/docs/concepts/overview">Google Cloud: Cloud VPN</a>.</li><li><a href="https://cloud.google.com/vertex-ai/docs/start/introduction-unified-platform">Google Cloud: Vertex AI</a>.</li></ul>
-<p>Consultadas el 27/12/2026. Material educativo independiente, no afiliado a un programa oficial de Google.</p></article></div></main><footer class="footer"><div class="shell">Edgardo Panchana · Material educativo de la ruta Cloud AI.</div></footer></body></html>
+<p>Consultadas el 27/12/2026. Material educativo independiente, no afiliado a un programa oficial de Google.</p></article>
+</div>
+<div class="shell pagination"><a class="text-button" href="01-que-es-cloud.html"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Lección anterior</a><a class="button" href="../index.html#lecciones">Ver la ruta <svg class="right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</main>
+<footer class="shell">
+  <div><a href="https://epanchanaf.github.io/">Edgardo Panchana</a><p>Material educativo independiente, sin afiliación oficial con Google.</p></div>
+  <a class="text-button" href="#inicio">Volver arriba <svg class="up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</body>
+</html>
