@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 02 — Nube pública, privada e híbrida · Cloud AI</title><meta name="description" content="Aprende a distinguir los modelos de despliegue y diseñar una aplicación Cloud AI con Google Cloud. Incluye laboratorio local."><link rel="stylesheet" href="../styles.css"></head><body>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">← Cloud AI desde cero</a><span class="badge">Fundamentos · Tema 02</span></div></header>
+<main><section class="hero"><div class="shell"><p class="eyebrow">Lección 02 · 45–55 minutos · Sin coste</p><h1>Nube pública, privada e híbrida</h1><p class="sub">Aprende dónde ubicar tus cargas de trabajo y qué decisiones tomar con Google Cloud.</p></div></section>
+<div class="shell layout"><aside class="toc" aria-label="Índice"><strong>En esta lección</strong><a href="#modelo">1. Modelos de despliegue</a><a href="#publica">2. Nube pública</a><a href="#privada">3. Nube privada</a><a href="#hibrida">4. Nube híbrida y multinube</a><a href="#comparar">5. Comparación</a><a href="#cloud-ai">6. Ejemplo Google Cloud AI</a><a href="#laboratorio">7. Proyecto práctico</a><a href="#preguntas">8. Autoevaluación</a><a href="#fuentes">9. Fuentes oficiales</a></aside>
+<article class="article"><p><strong>Pregunta guía:</strong> ¿Dónde deberían ejecutarse los servicios de una aplicación de IA y dónde deberían quedar sus datos?</p><p><strong>Objetivo:</strong> distinguir modelos de despliegue, reconocer sus ventajas y límites, y justificar una arquitectura para una aplicación ficticia con servicios de Google Cloud.</p><p><strong>Duración:</strong> 20 minutos de teoría, 20 de laboratorio, 5–15 de autoevaluación. No necesitas cuenta, tarjeta ni facturación de Google Cloud para esta práctica.</p>
+<h2 id="modelo">1. Modelos de despliegue</h2>
+<p>En la <a href="01-que-es-cloud.html">lección 01</a> vimos qué hace que un entorno sea cloud. Hoy nos interesa a quién se ofrecen sus recursos y cómo se combinan entornos. NIST define cuatro modalidades: pública, privada, comunitaria e híbrida. Nos centraremos en las tres habituales en esta ruta y en ejemplos de Google Cloud. El modelo comunitario reserva una infraestructura de nube a un conjunto de organizaciones con necesidades comunes.</p>
+<p>El modelo de despliegue no equivale al modelo de servicio (IaaS, PaaS o SaaS), ni se decide únicamente por si la conexión sale a Internet. Una aplicación puede tener componentes repartidos en distintos entornos.</p>
+
+<h2 id="publica">2. Nube pública: infraestructura del proveedor</h2>
+<p>Una plataforma como Google Cloud ofrece recursos informáticos a muchos clientes. El proveedor opera la infraestructura subyacente; cada organización administra sus proyectos, recursos, identidades y políticas de acceso según los servicios que utiliza.</p>
+<div class="practice"><strong>Ejemplo Google Cloud</strong><p>Una startup despliega una API en <strong>Cloud Run</strong> y conserva archivos en <strong>Cloud Storage</strong>. Puede exigir autenticación para invocar la API y limitar permisos de acceso a los objetos. El entorno sigue siendo nube pública aunque los datos tengan acceso restringido.</p></div>
+<pre class="codebox"><code>App móvil ── HTTPS ── Google Cloud
+                        │
+                     Cloud Run
+                        │
+                  Almacenamiento autorizado</code></pre>
+<p><strong>Ventajas:</strong> acceso a servicios gestionados, aprovisionamiento ágil y elasticidad según el servicio y configuración. <strong>Consideraciones:</strong> facturación, cuotas, identidades, ubicación de los datos, dependencia de conectividad y del proveedor. No es automáticamente gratis, pública al mundo ni segura por defecto en todas las configuraciones.</p>
+
+<h2 id="privada">3. Nube privada: una organización</h2>
+<p>Los recursos están reservados para una sola organización. Puede operar esa infraestructura ella misma o contratar su operación; puede estar en sus instalaciones o en otro lugar. Para ser nube, debe conservar las propiedades estudiadas en la lección anterior.</p>
+<pre class="codebox"><code>Organización
+   └─ Nube de uso exclusivo
+        ├─ Cómputo y red
+        ├─ Servicios internos
+        └─ Datos controlados por políticas</code></pre>
+<p>Por ejemplo, una institución que necesita mantener ciertos datos o procesarlos cerca de sus usuarios podría evaluar una plataforma privada. <strong>Google Distributed Cloud</strong> extiende infraestructura y capacidades de Google Cloud a centros de datos y edge; incluye modalidades conectadas y aisladas. Es una opción de arquitectura empresarial, no un producto que debas aprovisionar en esta lección.</p>
+<p><strong>Oportunidades:</strong> más capacidad de adaptar el entorno y su ubicación a requisitos particulares. <strong>Consideraciones:</strong> mantenimiento, capacidad disponible, conocimientos especializados, conectividad y costes de hardware o servicio. Tener un servidor en una oficina no basta para llamarlo nube privada; la exclusividad no elimina los riesgos de seguridad.</p>
+
+<h2 id="hibrida">4. Nube híbrida y multinube</h2>
+<p>En el marco de NIST, una nube híbrida integra dos o más infraestructuras de nube diferenciadas que permiten trasladar datos o aplicaciones entre ellas. En la práctica, Google Cloud emplea también una acepción más amplia de arquitectura híbrida que abarca entornos on-premises tradicionales y de edge integrados con servicios cloud.</p>
+<pre class="codebox"><code>Nube privada                      Google Cloud
+[Registros]                       [API / análisis]
+     │                                  │
+     └───── intercambio autorizado ─────┘
+            conexión y políticas</code></pre>
+<p><strong>Ejemplo:</strong> una organización mantiene sus registros sensibles en una nube privada y utiliza servicios de Google Cloud para analizar únicamente datos autorizados. La integración requiere identidad, redes, reglas de intercambio y un plan para fallos. Cloud VPN puede unir redes mediante túneles IPsec; por sí sola no decide qué información se comparte.</p>
+<h3>No confundir</h3>
+<ul><li><strong>Multinube:</strong> utilizar más de un proveedor de nube pública, por ejemplo Google Cloud y otro proveedor. Puede coexistir con una arquitectura híbrida, pero no demuestra por sí solo integración ni portabilidad.</li><li><strong>Local más cloud:</strong> un móvil que usa SQLite e intercambia datos con Cloud Run no se convierte por eso en dos nubes. Es una aplicación con procesamiento local y remoto.</li><li><strong>Red privada:</strong> configurar una VPC en Google Cloud no transforma toda la plataforma en nube privada. Una red privada lógica puede existir en la nube pública.</li></ul>
+
+<h2 id="comparar">5. Comparación para decidir</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Criterio</th><th scope="col">Pública</th><th scope="col">Privada</th><th scope="col">Híbrida</th></tr></thead><tbody>
+<tr><th scope="row">Capacidad</th><td>Infraestructura del proveedor</td><td>Capacidad exclusiva de la organización</td><td>Combina entornos independientes</td></tr>
+<tr><th scope="row">Operación</th><td>Servicios gestionados disponibles</td><td>Propia o contratada</td><td>Operación e integración de entornos</td></tr>
+<tr><th scope="row">Datos</th><td>Permisos y ubicación configurados</td><td>Políticas ajustadas al entorno exclusivo</td><td>Reglas explícitas sobre qué cruza</td></tr>
+<tr><th scope="row">Escalado</th><td>Según servicio, cuotas y configuración</td><td>Según capacidad aprovisionada</td><td>Según cargas compatibles y redes</td></tr>
+<tr><th scope="row">Coste</th><td>Consumo, reservas, transferencia</td><td>Infraestructura, operación, licencias</td><td>Costes de ambos y de integración</td></tr>
+<tr><th scope="row">Caso razonable</th><td>API de una startup</td><td>Entorno institucional exclusivo</td><td>Procesamiento distribuido con datos controlados</td></tr>
+</tbody></table></div>
+<p>No existe un modelo universalmente mejor. Primero define requisitos de datos, disponibilidad, conectividad, desempeño, equipo y presupuesto. Después elige los servicios. La responsabilidad compartida sigue siendo relevante incluso con infraestructura gestionada.</p>
+
+<h2 id="cloud-ai">6. Ejemplo Cloud AI con Google</h2>
+<p>Retomemos nuestra app ficticia de gastos. Imagina que una organización quiere generar un resumen por categoría con IA.</p>
+<ol><li><strong>Pública:</strong> la API corre en Cloud Run; se persisten registros en un servicio de datos autorizado en Google Cloud. Un modelo mediante Vertex AI podría recibir los datos necesarios para generar el resumen. Define autenticación, autorización, minimización de datos y presupuesto.</li><li><strong>Privada:</strong> el servicio y los registros permanecen en una nube exclusiva. Si se necesita IA en ese entorno, verifica modelos, aceleradores, distribución y licencias compatibles. Google Distributed Cloud es una opción a evaluar, no una garantía de que cualquier modelo o servicio esté disponible.</li><li><strong>Híbrida:</strong> una nube privada conserva los registros originales e intercambia solo totales autorizados con Google Cloud. Una API en Cloud Run puede gestionar el flujo y utilizar Vertex AI si se justifica. Diseña el acceso, la conexión y el comportamiento ante pérdida del enlace. No asumas que un agregado es anónimo.</li></ol>
+<div class="practice"><strong>Decisión de diseño:</strong><p>Si los datos nunca deben abandonar el entorno exclusivo, no los envíes a un modelo público. Evalúa opciones de inferencia en ese entorno. Si pueden salir determinados datos, documenta qué campos, con qué finalidad y bajo qué control. Estas arquitecturas son ejemplos, no pruebas de cumplimiento ni despliegues realizados.</p></div>
+
+<h2 id="laboratorio">7. Proyecto práctico: elige dónde viven las cargas</h2>
+<p>Construye una simulación local de tres modelos. El código usa únicamente datos sintéticos, devuelve distintas estructuras según el modelo y verifica que en el caso híbrido el destino Google Cloud hipotético recibe únicamente totales. Simula el fallo del enlace sin perder los registros privados.</p>
+<ol><li>Descarga el ZIP y descomprímelo. Solo necesitas Python 3.10 o posterior.</li><li>Ejecuta <code>python3 demo.py</code>. Observa los tres escenarios y las cinco pruebas automatizadas.</li><li>Agrega un gasto ficticio de transporte de $1,25 y modifica el resultado esperado. Ejecuta nuevamente y explica dónde cambia la información.</li><li>Dibuja los tres entornos. Para el híbrido, marca el enlace, la frontera de datos y qué ocurre si la conexión falla.</li><li>Identifica cómo trasladarías esta arquitectura a servicios concretos de Google Cloud; aún no crees recursos.</li></ol>
+<div class="practice"><strong>Descarga del laboratorio</strong><p>El simulador no utiliza Google Cloud ni envía datos por la red. Sus pruebas verifican únicamente reglas de la simulación, no una infraestructura real.</p><a class="action" href="../descargas/02-modelos-nube.zip">Descargar demo Python y guía (.zip)</a></div>
+<p><strong>Evidencia:</strong> conserva el diagrama, salida de pruebas y una explicación de tu elección. No recojas datos privados ni presentes el ejercicio como un benchmark de Google Cloud.</p>
+
+<h2 id="preguntas">8. Preguntas de comprensión</h2>
+<ol><li>¿Por qué una API en una nube pública no tiene que ser accesible sin autenticación?</li><li>¿Puede una nube privada estar alojada por un proveedor externo? ¿Qué la hace privada?</li><li>¿Una app móvil con SQLite y una API Cloud Run constituye necesariamente una nube híbrida? Explica.</li><li>¿Qué diferencia existe entre usar dos proveedores públicos e integrar una nube privada con una pública?</li><li>¿Qué papel podrían tener Cloud Run, Cloud VPN y Vertex AI en el escenario del apartado 6?</li><li>¿Qué sucede si se cae el enlace en la arquitectura híbrida del laboratorio? ¿Qué quedaría pendiente en un sistema real?</li><li>Para una organización ficticia con restricciones de datos y demanda variable, ¿qué modelo elegirías? Justifica con tres criterios.</li></ol>
+<p><strong>Siguiente tema:</strong> IaaS, PaaS, SaaS y serverless, con ejemplos de Google Cloud.</p>
+<h2 id="fuentes">9. Fuentes oficiales</h2>
+<ul><li><a href="https://cloud.google.com/learn/what-is-public-cloud?hl=es-419">Google Cloud: nube pública</a>.</li><li><a href="https://cloud.google.com/learn/what-is-hybrid-cloud?hl=es-419">Google Cloud: nube híbrida</a>.</li><li><a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145: definición y modelos de despliegue</a>.</li><li><a href="https://cloud.google.com/distributed-cloud">Google Distributed Cloud</a>.</li><li><a href="https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run">Google Cloud: Cloud Run</a>.</li><li><a href="https://cloud.google.com/vpn/docs/concepts/overview">Google Cloud: Cloud VPN</a>.</li><li><a href="https://cloud.google.com/vertex-ai/docs/start/introduction-unified-platform">Google Cloud: Vertex AI</a>.</li></ul>
+<p>Consultadas el 27/12/2026. Material educativo independiente, no afiliado a un programa oficial de Google.</p></article></div></main><footer class="footer"><div class="shell">Edgardo Panchana · Material educativo de la ruta Cloud AI.</div></footer></body></html>
