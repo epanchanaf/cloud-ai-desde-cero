@@ -45,6 +45,25 @@ document.addEventListener('DOMContentLoaded', () => {
   adapt();
   mobile.addEventListener('change', adapt);
 
+  const filters = document.querySelector('.filters');
+  if (filters) {
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll('button');
+    const stages = document.querySelectorAll('.stage');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const state = button.dataset.filter;
+      document.querySelector('.stages').dataset.view = state;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      stages.forEach(stage => {
+        stage.querySelectorAll('.topic').forEach(topic => {
+          topic.hidden = state !== 'all' && topic.dataset.state !== state;
+        });
+        stage.hidden = !stage.querySelector('.topic:not([hidden])');
+      });
+      highlight();
+    }));
+  }
+
   const links = [...document.querySelectorAll(toc ? '.toc a' : 'nav a[href^="#"]')];
   const targets = links.map(link => document.getElementById(link.hash.slice(1)));
   if (toc) document.querySelector('nav a[href$="#lecciones"]').setAttribute('aria-current', 'location');

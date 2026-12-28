@@ -60,7 +60,7 @@ header {
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
-.bar, .brand, nav, .button, .round, .actions, .pagination, .text-button, footer, .card h3, .back-link, .labs li {
+.bar, .brand, nav, .button, .round, .actions, .pagination, .text-button, footer, .back-link, .labs li {
   display: flex;
   align-items: center;
 }
@@ -109,16 +109,70 @@ h2 { font-size: clamp(2.1rem, 3.4vw, 3rem); font-weight: 500; letter-spacing: -.
 h3 { font-size: 1.4rem; font-weight: 500; line-height: 1.22; letter-spacing: -.012em; }
 .block, .layout, .pagination { padding: 56px 0 66px; border-top: 1px solid var(--line); }
 #lecciones { padding-top: 44px; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 32px 0; }
-.card { display: block; color: var(--muted); font-size: 1.08rem; border-radius: 26px; }
 .label { color: var(--primary); font-size: 1rem; font-weight: 550; }
-.card .label { margin-top: 22px; }
-.card h3 { justify-content: space-between; gap: 12px; color: var(--text); font-size: 1.62rem; margin: 8px 0 12px; }
-.card h3 svg { flex-shrink: 0; }
-.card:hover h3 { color: var(--primary); }
-.card img { transition: translate .25s; }
-.card:hover img { translate: 0 -4px; }
-.note { color: var(--muted); }
+.roadmap-heading, .filters:not([hidden]), .filters button, .stage-head, .status {
+  display: flex;
+  align-items: center;
+}
+.roadmap-heading { justify-content: space-between; gap: 22px; flex-wrap: wrap; margin-bottom: 32px; }
+.filters { gap: 8px; flex-wrap: wrap; }
+.filters button { border: 1px solid var(--line); border-radius: 30px; min-height: 44px; padding: 0 16px; gap: 8px; font-weight: 500; }
+.filters button:hover { background: var(--subtle); }
+.filters button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+.filters span { font-size: .9em; font-variant-numeric: tabular-nums; }
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.stage { border: 1px solid var(--line); border-radius: 26px; overflow: hidden; }
+.stages[data-view="available"] { grid-template-columns: 1fr; }
+.topic-title small { display: none; color: var(--muted); font-weight: 400; font-size: .94rem; line-height: 1.5; margin-top: 5px; max-width: 70ch; }
+.stages[data-view="available"] small { display: block; }
+.stages[data-view="available"] .topic > a { padding-block: 20px; align-items: baseline; }
+.stage-head { gap: 18px; padding: 18px 22px; background: #e2eeff; color: #202124; }
+.stage:nth-child(2) .stage-head { background: #dff5e7; }
+.stage:nth-child(3) .stage-head { background: #f0e9ff; }
+.stage:nth-child(4) .stage-head { background: #fff1ce; }
+.stage:nth-child(5) .stage-head { background: #fce8e6; }
+.stage:nth-child(6) .stage-head { background: #d6f4ef; }
+.stage-head img { width: 68px; flex-shrink: 0; }
+.stage-head p { font-size: .93rem; font-weight: 500; color: #44474d; margin-bottom: 2px; }
+.stage-head h3 { font-size: 1.45rem; }
+.stage ol { list-style: none; padding: 0; margin: 0; }
+.topic:not([hidden]) ~ .topic { border-top: 1px solid var(--line); }
+.topic > * { display: grid; grid-template-columns: 2ch 1fr auto; align-items: center; gap: 16px; min-height: 70px; padding: 14px 22px; }
+.number { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .94rem; }
+.topic-title { line-height: 1.35; }
+.topic a { font-weight: 550; color: var(--primary); }
+.topic a:hover { background: var(--tint); }
+.topic a:hover .topic-title { text-decoration: underline; text-underline-offset: 3px; }
+.topic a:focus-visible { outline-offset: -4px; border-radius: 14px; }
+.status { gap: 6px; color: var(--muted); font-size: .85rem; }
+.status svg { width: 17px; height: 17px; }
+.topic a .status { background: #dcf5e4; color: #116435; padding: 5px 10px; border-radius: 30px; }
+[data-theme="dark"] .topic a .status { background: #123d29; color: #91e7ac; }
+@media (max-width: 1080px) {
+  .stages { gap: 20px; }
+  .topic > * { padding-inline: 16px; gap: 12px; }
+  .stage-head { padding-inline: 16px; gap: 12px; }
+  .stage-head img { width: 54px; }
+  .stage-head h3 { font-size: 1.25rem; }
+}
+@media (max-width: 940px) {
+  .stages { grid-template-columns: 1fr; }
+  .roadmap-heading { align-items: start; flex-direction: column; }
+}
+@media (max-width: 540px) {
+  .stage { border-radius: 20px; }
+  .roadmap-heading { margin-bottom: 22px; gap: 18px; }
+  .roadmap-heading h2 { font-size: clamp(1.6rem, 7.8vw, 2rem); }
+  .filters { gap: 5px; }
+  .filters button { padding-inline: 9px; gap: 5px; font-size: .88rem; }
+  .topic > * { grid-template-columns: 2ch 1fr; gap: 6px 12px; }
+  .status { grid-column: 2; justify-self: start; font-size: .8rem; }
+  .topic a .status { padding: 3px 8px; }
+  .status svg { width: 15px; height: 15px; }
+}
+@media (max-width: 380px) {
+  .filters button { padding-inline: 6px; gap: 3px; font-size: .8rem; }
+}
 #practicas .intro { max-width: 670px; font-size: 1.15rem; margin: 18px 0 36px; }
 .labs li, footer, .pagination { justify-content: space-between; gap: 18px; }
 .labs li { border-top: 1px solid var(--line); padding: 24px 0; }
@@ -203,7 +257,7 @@ code { font: .9em/1.6 ui-monospace, Menlo, monospace; background: var(--subtle);
   .shell { width: min(89%, 540px); }
   .brand { font-size: 1.12rem; gap: 8px; }
   .brand img { width: 34px; }
-  .hero, .lesson-hero, .cards { grid-template-columns: 1fr; }
+  .hero, .lesson-hero { grid-template-columns: 1fr; }
   .hero { padding: 44px 0 38px; gap: 26px; }
   .hero h1 { font-size: clamp(3.35rem, 15.7vw, 5.6rem); margin: 9px 0 20px; }
   .intro, .lesson-hero .intro, #practicas .intro { font-size: 1.075rem; }
@@ -212,8 +266,6 @@ code { font: .9em/1.6 ui-monospace, Menlo, monospace; background: var(--subtle);
   .hero > img { width: min(100%, 380px); justify-self: center; }
   .block, #lecciones { padding-block: 40px; }
   h2 { font-size: 2rem; }
-  .card h3 { font-size: 1.4rem; }
-  .card .label { margin-top: 16px; }
   .labs li, footer { align-items: start; flex-direction: column; }
   .lesson-hero { padding: 24px 0 30px; gap: 22px; }
   .lesson-hero img { display: none; }
