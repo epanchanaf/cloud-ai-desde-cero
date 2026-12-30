@@ -204,6 +204,11 @@ footer p { margin-top: 4px; }
 .article h3 { margin: 1.5em 0 .6em; }
 .article li { margin: .5em 0; }
 .article li::marker { color: var(--primary); }
+.article li details { margin: .25em 0 1em; }
+.article li summary { cursor: pointer; color: var(--primary); font-weight: 550; padding: .45em 0; }
+.article li summary:hover { text-decoration: underline; }
+.article li details p { padding: .8em 1em; background: var(--tint); border-radius: 16px; }
+.article > .practice:first-child { margin-top: 0; }
 .practice { background: var(--tint); border-radius: 22px; padding: 24px; margin: 26px 0; }
 .practice h2 { margin-top: 0; }
 .practice p { margin: .6em 0; }
