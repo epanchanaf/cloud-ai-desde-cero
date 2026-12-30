@@ -30,7 +30,7 @@
 <section class="shell lesson-hero">
   <div>
     <a class="back-link" href="../index.html#lecciones"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Lecciones</a>
-    <p class="label">Lección 02 · Fundamentos · 45–55 min</p>
+    <p class="label">Lección 02 · Fundamentos · 55–70 min</p>
     <h1>Nube pública, privada e híbrida</h1>
     <p class="intro">¿Quién puede ver tus gastos si los guardas en una nube pública? Sigue el recorrido de un recibo para descubrirlo.</p>
     <a class="button" href="#laboratorio">Ir a la práctica <svg class="down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -49,7 +49,8 @@
       <a href="#comparar">5. Cómo elegir</a>
       <a href="#cloud-ai">6. Resumir con inteligencia artificial</a>
       <a href="#laboratorio">7. Práctica paso a paso</a>
-      <a href="#preguntas">8. Autoevaluación</a>
+      <a href="#conclusion">8. Conclusión</a>
+      <a href="#preguntas">Cuestionario · 20 preguntas</a>
       <a href="#fuentes">9. Fuentes oficiales</a>
     </details>
   </aside>
@@ -160,26 +161,221 @@ Nube pública
       <li>Dibuja los tres casos. Marca con flechas qué datos viajan y tacha la conexión que falla. Guarda el dibujo y el resultado de las pruebas. Explica qué harías con el informe pendiente cuando vuelva la conexión.</li>
     </ol>
 
-    <h2 id="preguntas">8. Autoevaluación</h2>
-    <p>Intenta responder con tus palabras antes de abrir cada explicación.</p>
-    <ol>
-      <li>¿Cómo puede una universidad guardar un recibo en una nube pública y permitir que solo dos personas lo vean?
-        <details><summary>Comprobar mi respuesta</summary><p>Verifica la identidad de quien lo solicita y permite la lectura solo a esas dos personas. Las reglas deben proteger también el archivo guardado. «Pública» indica a quién se ofrece la nube.</p></details>
-      </li>
-      <li>Si una empresa externa mantiene la nube de la universidad, ¿qué averiguarías para saber si es privada?
-        <details><summary>Comprobar mi respuesta</summary><p>Preguntaría si los recursos de la nube están reservados a la universidad y si sus departamentos pueden pedirlos, ampliarlos y liberarlos por red con uso medido. La empresa que mantiene los equipos puede ser externa.</p></details>
-      </li>
-      <li>¿Por qué guardar el recibo en el teléfono y enviarlo a Google Cloud es distinto de conectar una nube privada con una pública?
-        <details><summary>Comprobar mi respuesta</summary><p>El teléfono guarda una copia local. Solo hay una nube. En el segundo caso hay dos nubes distintas que pueden intercambiar datos, como los totales de transporte.</p></details>
-      </li>
-      <li>¿Qué tarea cumplirían Cloud VPN, Cloud Run y un modelo Gemini al preparar el informe híbrido? ¿Qué harías para evitar que se envíen fotos?
-        <details><summary>Comprobar mi respuesta</summary><p>Cloud VPN protege el viaje entre redes. Cloud Run ejecuta el programa que recibe los totales y Gemini podría redactar el informe. En la nube privada, el programa debe seleccionar y comprobar que solo salgan categorías y sumas autorizadas.</p></details>
-      </li>
-      <li>Si falla el enlace en la simulación, ¿se pierden los gastos? ¿Qué ocurre con el informe?
-        <details><summary>Comprobar mi respuesta</summary><p>La parte privada conserva los códigos y los totales durante la simulación. La pública queda sin datos para el informe. En una aplicación real habría que guardar el envío pendiente y decidir cómo repetirlo sin duplicar el informe.</p></details>
-      </li>
-    </ol>
-    <p><strong>Para cerrar</strong>, elige una de las tres opciones para la universidad y justifícala con una regla de acceso, un coste que debas prever y una consecuencia de perder la conexión. En la siguiente lección cambiaremos la pregunta. ¿Qué tareas de mantenimiento te corresponden y cuáles asume el proveedor?</p>
+    <h2 id="conclusion">8. Conclusión</h2>
+    <p>Volvamos al recibo del café. Guardarlo en una nube pública permite que el proveedor atienda a muchas organizaciones y que la universidad restrinja la lectura a dos personas. Si la universidad necesita una nube reservada para ella, la opción es una nube privada, incluso si una empresa externa la mantiene.</p>
+    <p>En el ejemplo híbrido, la nube privada conserva los recibos y envía solo los totales permitidos a la pública. La conexión protegida cuida los datos durante el viaje. El programa debe elegir qué sale y prever qué hacer cuando falle el enlace. Para distinguir los modelos, identifica quién usa la infraestructura, quién puede leer los datos y qué viaja entre las nubes.</p>
+    <p>Queda una decisión. Si la universidad usa Cloud Run, Google mantiene los servidores y el equipo universitario programa las reglas de acceso. ¿Cómo cambiaría ese reparto si la universidad alquilara una computadora para instalar sus programas o contratara una aplicación ya lista? En la <strong>lección 03</strong> compararemos los <strong>modelos de servicio</strong>, las distintas formas de repartir el trabajo entre el proveedor y quien lo contrata.</p>
+
+    <h2 id="preguntas">Cuestionario · 20 preguntas</h2>
+    <p>Dificultad alta. Elige una de las cinco opciones en cada caso. Solo una es correcta. Cada acierto vale un punto. Al terminar podrás revisar tus respuestas y la explicación de cada caso.</p>
+<form class="quiz" autocomplete="off">
+<div class="quiz-score" role="status" tabindex="-1"></div>
+<fieldset data-key="D">
+<legend><span>Pregunta 1 de 20</span>La universidad alquila servicios de Google Cloud, limita la lectura a dos cuentas y conecta el campus mediante una red privada. ¿Qué hecho determina si la nube del proveedor sigue siendo pública?</legend>
+<label><input type="radio" name="p1" value="A" required><span><b>A.</b> El número de cuentas autorizadas a leer cada archivo.</span></label>
+<label><input type="radio" name="p1" value="B" required><span><b>B.</b> La existencia de una conexión protegida con el campus.</span></label>
+<label><input type="radio" name="p1" value="C" required><span><b>C.</b> La ubicación física de los equipos que reciben los archivos.</span></label>
+<label><input type="radio" name="p1" value="D" required><span><b>D.</b> Que el proveedor ofrece la infraestructura de nube al público en general.</span></label>
+<label><input type="radio" name="p1" value="E" required><span><b>E.</b> Que la aplicación exige iniciar sesión antes de consultar un recibo.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> Los permisos, la red y la ubicación pueden cambiar sin modificar a quién se ofrece la nube.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 2 de 20</span>Un proveedor mantiene fuera del campus una nube reservada a una única universidad. Docencia y Finanzas solicitan capacidad por separado y el sistema mide su uso. ¿Qué clasificación corresponde?</legend>
+<label><input type="radio" name="p2" value="A" required><span><b>A.</b> Comunitaria, porque dos departamentos consumen recursos.</span></label>
+<label><input type="radio" name="p2" value="B" required><span><b>B.</b> Privada, porque la nube se reserva a una organización aunque la opere un tercero.</span></label>
+<label><input type="radio" name="p2" value="C" required><span><b>C.</b> Pública, porque una empresa externa administra las máquinas.</span></label>
+<label><input type="radio" name="p2" value="D" required><span><b>D.</b> Híbrida, porque hay equipos dentro y fuera del campus.</span></label>
+<label><input type="radio" name="p2" value="E" required><span><b>E.</b> Multinube, porque dos departamentos toman decisiones independientes.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> Los departamentos pertenecen a una sola organización. La gestión externa y la ubicación no alteran la exclusividad de la nube.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 3 de 20</span>Cuatro universidades independientes crean una sola nube reservada a ellas por sus necesidades comunes de investigación. Una quinta universidad no puede contratar capacidad libremente. Según el NIST, ¿cómo se clasifica?</legend>
+<label><input type="radio" name="p3" value="A" required><span><b>A.</b> Comunitaria, porque el uso se reserva a organizaciones con necesidades comunes.</span></label>
+<label><input type="radio" name="p3" value="B" required><span><b>B.</b> Privada, porque el acceso se limita a personas autorizadas.</span></label>
+<label><input type="radio" name="p3" value="C" required><span><b>C.</b> Pública, porque participan varias organizaciones independientes.</span></label>
+<label><input type="radio" name="p3" value="D" required><span><b>D.</b> Híbrida, porque la nube sirve a cuatro instituciones distintas.</span></label>
+<label><input type="radio" name="p3" value="E" required><span><b>E.</b> Multinube, porque cada institución administra sus propios permisos.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> Hay una nube para una comunidad definida. Compartir necesidades entre instituciones independientes es el rasgo decisivo.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 4 de 20</span>Un servidor de oficina de capacidad fija envía informes a una nube pública. El servidor se amplía manualmente y carece de autoservicio. ¿Qué afirmación concilia los dos usos de «híbrida» estudiados?</legend>
+<label><input type="radio" name="p4" value="A" required><span><b>A.</b> El NIST y Google exigen que ambos entornos sean nubes privadas.</span></label>
+<label><input type="radio" name="p4" value="B" required><span><b>B.</b> El NIST acepta la combinación por el mero intercambio de datos y Google exige dos nubes.</span></label>
+<label><input type="radio" name="p4" value="C" required><span><b>C.</b> Ambas definiciones se cumplen porque el servidor se encuentra en el campus.</span></label>
+<label><input type="radio" name="p4" value="D" required><span><b>D.</b> Ninguna definición admite servidores tradicionales conectados a la nube.</span></label>
+<label><input type="radio" name="p4" value="E" required><span><b>E.</b> Google puede describir una arquitectura híbrida, pero falta una segunda nube para la definición del NIST.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> En el uso amplio de Google caben instalaciones tradicionales conectadas. Para el NIST los entornos integrados deben ser nubes distintas.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 5 de 20</span>Una universidad usa dos proveedores públicos. El primero guarda recibos y el segundo aloja cursos. No hay intercambio entre ambos ni mecanismos para trasladar aplicaciones. ¿Qué está demostrado?</legend>
+<label><input type="radio" name="p5" value="A" required><span><b>A.</b> Una nube comunitaria por atender a los mismos estudiantes.</span></label>
+<label><input type="radio" name="p5" value="B" required><span><b>B.</b> Una nube privada porque cada aplicación tiene usuarios distintos.</span></label>
+<label><input type="radio" name="p5" value="C" required><span><b>C.</b> Un uso multinube sin evidencia de la integración que exige una nube híbrida.</span></label>
+<label><input type="radio" name="p5" value="D" required><span><b>D.</b> Una nube híbrida porque los contratos pertenecen a la misma universidad.</span></label>
+<label><input type="radio" name="p5" value="E" required><span><b>E.</b> Una sola nube pública porque ambas aplicaciones tienen el mismo propietario.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> La cantidad de proveedores permite identificar la multinube. La relación entre contratos no establece un mecanismo de intercambio.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 6 de 20</span>El campus usa una nube privada y dos nubes públicas de proveedores distintos. Un programa traslada entre ellas los conjuntos de datos autorizados. ¿Qué clasificación describe el conjunto con mayor precisión?</legend>
+<label><input type="radio" name="p6" value="A" required><span><b>A.</b> Únicamente privada, porque los datos nacen en el campus.</span></label>
+<label><input type="radio" name="p6" value="B" required><span><b>B.</b> Solo multinube, porque participa más de un proveedor.</span></label>
+<label><input type="radio" name="p6" value="C" required><span><b>C.</b> Solo híbrida, porque las nubes públicas se usan para la misma tarea.</span></label>
+<label><input type="radio" name="p6" value="D" required><span><b>D.</b> Híbrida por la integración de nubes distintas y multinube por los proveedores.</span></label>
+<label><input type="radio" name="p6" value="E" required><span><b>E.</b> Comunitaria, porque participan varias empresas en el procesamiento.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> La integración y la diversidad de proveedores responden a criterios diferentes y pueden coexistir.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 7 de 20</span>Una docente inicia sesión, consulta su recibo y después abre el de otra persona sin permiso cambiando el código de la solicitud. ¿Qué cambio corrige directamente este fallo?</legend>
+<label><input type="radio" name="p7" value="A" required><span><b>A.</b> Pedir otra vez la contraseña de la docente para confirmar su identidad.</span></label>
+<label><input type="radio" name="p7" value="B" required><span><b>B.</b> Cambiar el lugar donde se ejecuta el programa sin alterar las reglas de lectura.</span></label>
+<label><input type="radio" name="p7" value="C" required><span><b>C.</b> Cotejar la cuenta verificada con los permisos del recibo solicitado en cada lectura.</span></label>
+<label><input type="radio" name="p7" value="D" required><span><b>D.</b> Cifrar la conexión entre redes y aceptar todas las solicitudes que lleguen por ella.</span></label>
+<label><input type="radio" name="p7" value="E" required><span><b>E.</b> Ocultar el enlace al recibo en la pantalla sin revisar el programa que entrega la foto.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> La docente ya demostró quién es. El servidor debe autorizar la acción concreta sobre el archivo solicitado.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 8 de 20</span>La aplicación comprueba los permisos antes de entregar una foto. Sin embargo, alguien abre el archivo directamente en Cloud Storage sin iniciar sesión. ¿Qué medida cierra el camino que evita la comprobación?</legend>
+<label><input type="radio" name="p8" value="A" required><span><b>A.</b> Restringir el acceso directo al archivo y mantener el control de lectura en la aplicación.</span></label>
+<label><input type="radio" name="p8" value="B" required><span><b>B.</b> Solicitar la contraseña dos veces al entrar en la aplicación.</span></label>
+<label><input type="radio" name="p8" value="C" required><span><b>C.</b> Cambiar el nombre visible del botón que permite descargar la foto.</span></label>
+<label><input type="radio" name="p8" value="D" required><span><b>D.</b> Trasladar el programa a otro servidor manteniendo los mismos permisos del archivo.</span></label>
+<label><input type="radio" name="p8" value="E" required><span><b>E.</b> Guardar un código de gasto más largo y continuar permitiendo la lectura directa.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> El archivo tiene una segunda vía de acceso. Los permisos en el almacenamiento también deben impedir las lecturas no autorizadas.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 9 de 20</span>La regla permite enviar categorías y totales, pero prohíbe que una foto salga de la nube privada. ¿Qué secuencia respeta la regla incluso durante el procesamiento?</legend>
+<label><input type="radio" name="p9" value="A" required><span><b>A.</b> Enviar fotos cifradas, sumar en la nube pública y borrar los originales al terminar.</span></label>
+<label><input type="radio" name="p9" value="B" required><span><b>B.</b> Sumar en la nube privada, comprobar los campos autorizados y enviar solo esos campos.</span></label>
+<label><input type="radio" name="p9" value="C" required><span><b>C.</b> Guardar los recibos en Cloud Storage con lectura restringida y sumar en Cloud Run.</span></label>
+<label><input type="radio" name="p9" value="D" required><span><b>D.</b> Enviar recibos sin nombres, extraer sus importes en la nube pública y borrar las imágenes.</span></label>
+<label><input type="radio" name="p9" value="E" required><span><b>E.</b> Enviar las fotos a un modelo remoto con la orden de responder solo con totales.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> La regla afecta al contenido que cruza el enlace. Borrar, proteger o resumir después de enviarlo llega demasiado tarde.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 10 de 20</span>Un informe solo contiene «Viajes internacionales, $420». Todo el departamento sabe que una sola docente viajó ese mes. ¿Qué conclusión debe guiar al equipo?</legend>
+<label><input type="radio" name="p10" value="A" required><span><b>A.</b> La ausencia del nombre garantiza que sea imposible asociar el gasto con una persona.</span></label>
+<label><input type="radio" name="p10" value="B" required><span><b>B.</b> Cifrar el enlace resuelve el riesgo de identificación por quienes reciben el informe.</span></label>
+<label><input type="radio" name="p10" value="C" required><span><b>C.</b> Como solo se comunica la categoría y el importe, bastaría con restringir la lectura de la foto original.</span></label>
+<label><input type="radio" name="p10" value="D" required><span><b>D.</b> El riesgo desaparece si un modelo convierte la cifra en una frase.</span></label>
+<label><input type="radio" name="p10" value="E" required><span><b>E.</b> La suma puede revelar el gasto individual al combinarse con lo que ya sabe el destinatario.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> El contexto puede identificar a la única persona de una categoría. Hay que revisar si está permitido compartir ese total.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 11 de 20</span>Se crea una VPC dentro de Google Cloud y se conecta a la red del campus con Cloud VPN. ¿Qué interpretación distingue correctamente las funciones y el tipo de nube?</legend>
+<label><input type="radio" name="p11" value="A" required><span><b>A.</b> La VPN define la red en Google Cloud y la VPC cifra el intercambio con el campus.</span></label>
+<label><input type="radio" name="p11" value="B" required><span><b>B.</b> La VPC convierte los recursos en una nube privada y la VPN concede permisos de lectura.</span></label>
+<label><input type="radio" name="p11" value="C" required><span><b>C.</b> La VPN crea la segunda nube que exige la definición de nube híbrida.</span></label>
+<label><input type="radio" name="p11" value="D" required><span><b>D.</b> La VPC organiza la red virtual y la VPN conecta redes de forma protegida. Ninguna demuestra uso exclusivo de toda la nube.</span></label>
+<label><input type="radio" name="p11" value="E" required><span><b>E.</b> La VPC selecciona los campos permitidos y la VPN comprueba quién puede leer el informe.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> Una red configurada para un cliente y la conexión entre redes operan en un nivel distinto del modelo de despliegue.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 12 de 20</span>La universidad necesita conservar fotos para consultarlas semanas después y ejecutar el programa que verifica permisos. ¿Qué reparto coincide con las funciones estudiadas?</legend>
+<label><input type="radio" name="p12" value="A" required><span><b>A.</b> Cloud Storage ejecuta el programa y Cloud Run almacena los recibos como archivos.</span></label>
+<label><input type="radio" name="p12" value="B" required><span><b>B.</b> Cloud Run ejecuta el programa y Cloud Storage conserva las fotos con acceso restringido.</span></label>
+<label><input type="radio" name="p12" value="C" required><span><b>C.</b> Cloud VPN decide los permisos de cada foto y Cloud Storage ejecuta el programa.</span></label>
+<label><input type="radio" name="p12" value="D" required><span><b>D.</b> Cloud Storage conserva las fotos y la conexión cifrada sustituye la verificación de acceso del programa.</span></label>
+<label><input type="radio" name="p12" value="E" required><span><b>E.</b> Cloud Run ejecuta el programa y conserva las únicas fotos en su memoria mientras atiende la solicitud.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> El programa realiza las comprobaciones durante la solicitud. El servicio de almacenamiento conserva las imágenes para consultas futuras.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 13 de 20</span>En la práctica se añade un viaje de $1,25 con código SYN-004 a los viajes de $2,50 y $3,50. ¿Qué resultado confirma a la vez la suma y la regla de intercambio del caso híbrido con conexión?</legend>
+<label><input type="radio" name="p13" value="A" required><span><b>A.</b> Destino público con transporte de $7,25 y el código SYN-004, sin los otros códigos.</span></label>
+<label><input type="radio" name="p13" value="B" required><span><b>B.</b> Destino privado con transporte de $7,25 y destino público con el total anterior de $6,00.</span></label>
+<label><input type="radio" name="p13" value="C" required><span><b>C.</b> Ambos destinos con transporte de $7,25 y el código nuevo únicamente en el privado.</span></label>
+<label><input type="radio" name="p13" value="D" required><span><b>D.</b> Destino público con transporte de $12,25 y todos los códigos solo en el privado.</span></label>
+<label><input type="radio" name="p13" value="E" required><span><b>E.</b> Destino privado sin el código nuevo y destino público con un único viaje de $1,25.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> El total de transporte aumenta en $1,25. La comida pertenece a otra categoría y los códigos permanecen en la nube privada simulada.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 14 de 20</span>En la simulación falla el enlace justo cuando se preparan los totales. ¿Qué observación distinguiría ese fallo de la pérdida de los datos originales?</legend>
+<label><input type="radio" name="p14" value="A" required><span><b>A.</b> La parte privada conserva códigos y sumas, y el destino público muestra None.</span></label>
+<label><input type="radio" name="p14" value="B" required><span><b>B.</b> La parte privada se vacía y el destino público conserva los códigos.</span></label>
+<label><input type="radio" name="p14" value="C" required><span><b>C.</b> El destino público muestra cero en las dos categorías y la parte privada queda vacía.</span></label>
+<label><input type="radio" name="p14" value="D" required><span><b>D.</b> Ambos destinos contienen los mismos códigos, pero faltan las sumas.</span></label>
+<label><input type="radio" name="p14" value="E" required><span><b>E.</b> El destino público conserva las fotos originales y la parte privada muestra None.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> None indica ausencia de resultado en el destino público. Las sumas y los códigos privados permiten comprobar que la parte privada sigue disponible en el ejemplo.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 15 de 20</span>Tras un corte, la universidad desconoce si el informe llegó antes de perder la conexión. Quiere enviar lo pendiente sin crear dos copias del mismo informe. ¿Qué medida atiende ambos riesgos?</legend>
+<label><input type="radio" name="p15" value="A" required><span><b>A.</b> Crear un nombre de informe distinto en cada intento y conservar ambos si llegan.</span></label>
+<label><input type="radio" name="p15" value="B" required><span><b>B.</b> Suponer que el primer envío llegó y quitar el informe de la lista de pendientes.</span></label>
+<label><input type="radio" name="p15" value="C" required><span><b>C.</b> Volver a enviarlo sin comprobar el destino cada vez que se recupere el enlace.</span></label>
+<label><input type="radio" name="p15" value="D" required><span><b>D.</b> Borrar el original antes de enviar el informe para que quede una sola copia.</span></label>
+<label><input type="radio" name="p15" value="E" required><span><b>E.</b> Guardar el envío pendiente con un código estable y hacer que el receptor compruebe si ya lo aceptó.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> Un mismo código permite reconocer una repetición. Guardar el envío hasta confirmar su recepción evita perderlo si el primer intento falló.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 16 de 20</span>Una organización compra equipos para el campus y elige una opción desconectada de Google Distributed Cloud. ¿Qué información adicional permite clasificar el entorno como nube privada?</legend>
+<label><input type="radio" name="p16" value="A" required><span><b>A.</b> Que los equipos están inventariados a nombre de la institución.</span></label>
+<label><input type="radio" name="p16" value="B" required><span><b>B.</b> Que ningún usuario puede acceder a los equipos desde Internet.</span></label>
+<label><input type="radio" name="p16" value="C" required><span><b>C.</b> Que un proveedor externo puede encargarse del mantenimiento.</span></label>
+<label><input type="radio" name="p16" value="D" required><span><b>D.</b> Que todos los archivos se protegen con permisos individuales.</span></label>
+<label><input type="radio" name="p16" value="E" required><span><b>E.</b> Que una sola organización tiene el uso exclusivo y que se cumplen las características de nube.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> La ubicación, el producto y el aislamiento de la red son datos parciales. Se necesitan las características de nube y la exclusividad organizativa.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 17 de 20</span>La política prohíbe que incluso los totales salgan de la nube privada. El equipo solo necesita una frase fija que compare dos importes. ¿Qué diseño cumple la regla y evita depender de una conexión externa?</legend>
+<label><input type="radio" name="p17" value="A" required><span><b>A.</b> Enviar ambos importes sin nombres a un modelo en la nube pública.</span></label>
+<label><input type="radio" name="p17" value="B" required><span><b>B.</b> Enviar la diferencia entre los importes y conservar los originales dentro.</span></label>
+<label><input type="radio" name="p17" value="C" required><span><b>C.</b> Publicar un archivo con los dos totales y restringir el acceso a una cuenta.</span></label>
+<label><input type="radio" name="p17" value="D" required><span><b>D.</b> Calcular la diferencia en la nube privada y completar allí una frase con el resultado.</span></label>
+<label><input type="radio" name="p17" value="E" required><span><b>E.</b> Enviar un informe cifrado a Cloud Run para que allí se redacte la frase.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> La plantilla y la resta pueden ejecutarse dentro de la nube privada. Las demás opciones dependen de un envío externo.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 18 de 20</span>El programa calcula correctamente $6,00 de transporte y $5,00 de comida. Un modelo escribe que la comida costó un dólar más. ¿Qué control detecta el error antes de publicar el informe?</legend>
+<label><input type="radio" name="p18" value="A" required><span><b>A.</b> Verificar que el texto contiene la expresión «un dólar».</span></label>
+<label><input type="radio" name="p18" value="B" required><span><b>B.</b> Comparar el importe y la categoría que el texto declara mayor con los cálculos originales.</span></label>
+<label><input type="radio" name="p18" value="C" required><span><b>C.</b> Pedir al mismo modelo que escriba una versión más breve sin mostrarle los totales.</span></label>
+<label><input type="radio" name="p18" value="D" required><span><b>D.</b> Comprobar que la solicitud llegó por una conexión cifrada.</span></label>
+<label><input type="radio" name="p18" value="E" required><span><b>E.</b> Revisar únicamente que el informe no contenga códigos individuales.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> La magnitud de la diferencia es correcta, pero la categoría está invertida. Hay que comprobar ambas cosas.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 19 de 20</span>El rectorado quiere que solo dos personas lean cada recibo. Más adelante exige además que solo la universidad pueda solicitar recursos de toda la infraestructura de nube. ¿Qué cambia al añadir la segunda regla?</legend>
+<label><input type="radio" name="p19" value="A" required><span><b>A.</b> La primera exigía nube privada y la segunda exige conectar dos proveedores.</span></label>
+<label><input type="radio" name="p19" value="B" required><span><b>B.</b> Ambas reglas se cumplen si todas las conexiones se originan en una red privada del campus.</span></label>
+<label><input type="radio" name="p19" value="C" required><span><b>C.</b> La primera se resuelve con permisos de archivo. La segunda exige una nube de uso exclusivo de la universidad.</span></label>
+<label><input type="radio" name="p19" value="D" required><span><b>D.</b> La primera obliga a utilizar una VPN y la segunda obliga a eliminar las redes virtuales.</span></label>
+<label><input type="radio" name="p19" value="E" required><span><b>E.</b> Basta con reservar una cuenta de la nube pública para la universidad y controlar sus lectores.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> Limitar lectores de un dato y reservar infraestructura para una organización son decisiones independientes.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 20 de 20</span>La universidad conserva las fotos en una nube privada. Cloud Run recibe los totales permitidos y pide a Gemini que redacte el informe. Se reemplaza el modelo por una plantilla en el mismo programa. ¿Qué cambia en la arquitectura?</legend>
+<label><input type="radio" name="p20" value="A" required><span><b>A.</b> Se elimina la inferencia para redactar el texto y se conserva el intercambio híbrido de totales.</span></label>
+<label><input type="radio" name="p20" value="B" required><span><b>B.</b> La arquitectura pasa a ser privada porque deja de utilizar un modelo de Google.</span></label>
+<label><input type="radio" name="p20" value="C" required><span><b>C.</b> La nube privada se convierte en un servidor tradicional por enviar solo cifras.</span></label>
+<label><input type="radio" name="p20" value="D" required><span><b>D.</b> Se elimina la necesidad de verificar qué campos se comparten entre las nubes.</span></label>
+<label><input type="radio" name="p20" value="E" required><span><b>E.</b> La comunicación se convierte en multinube por usar una plantilla y un programa.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> Cambiar el método para generar la frase modifica una tarea. Las dos nubes siguen conectadas e intercambian los mismos datos.</p></details>
+</fieldset>
+<div class="quiz-actions" hidden>
+<button type="button" class="button" data-prev>Anterior</button>
+<button type="button" class="button primary" data-next>Siguiente</button>
+<button type="button" class="button primary" data-retry hidden>Volver a intentar</button>
+</div>
+</form>
 
     <h2 id="fuentes">9. Fuentes oficiales</h2>
     <ul>

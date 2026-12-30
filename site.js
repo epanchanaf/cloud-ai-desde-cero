@@ -83,3 +83,85 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', highlight, { passive: true });
   window.addEventListener('resize', highlight);
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  for (const quiz of document.querySelectorAll('.quiz')) {
+    const questions = [...quiz.querySelectorAll('fieldset')];
+    const actions = quiz.querySelector('.quiz-actions');
+    const previous = quiz.querySelector('[data-prev]');
+    const next = quiz.querySelector('[data-next]');
+    const retry = quiz.querySelector('[data-retry]');
+    const score = quiz.querySelector('.quiz-score');
+    const selected = question => question.querySelector('input:checked');
+    let index = 0;
+
+    function showQuestion(i, focus = true) {
+      index = i;
+      questions.forEach((question, n) => {
+        question.hidden = i !== n;
+        question.querySelector('details').hidden = true;
+      });
+      previous.hidden = i === 0;
+      next.textContent = i === questions.length - 1 ? 'Calificar' : 'Siguiente';
+      if (focus) {
+        const current = questions[i];
+        (selected(current) || current.querySelector('input')).focus({preventScroll: true});
+        current.scrollIntoView({block: 'start', behavior: 'instant'});
+      }
+    }
+
+    function grade() {
+      let correct = 0;
+      for (const question of questions) {
+        const chosen = selected(question);
+        const ok = chosen.value === question.dataset.key;
+        if (ok) correct++;
+        question.hidden = false;
+        question.disabled = true;
+        chosen.parentElement.classList.add(ok ? 'right-answer' : 'wrong-answer');
+        const details = question.querySelector('details');
+        details.hidden = false;
+        details.open = !ok;
+        details.querySelector('summary').textContent = ok
+          ? 'Acierto · Ver explicación' : 'Error · Revisar explicación';
+      }
+      previous.hidden = next.hidden = true;
+      retry.hidden = false;
+      score.textContent = 'Resultado · ' + correct + ' de ' + questions.length + ' aciertos';
+      score.after(actions);
+      score.focus({preventScroll: true});
+      score.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+
+    quiz.addEventListener('submit', event => event.preventDefault());
+    quiz.addEventListener('change', () => {
+      questions[index].querySelector('input').setCustomValidity('');
+    });
+    previous.addEventListener('click', () => showQuestion(index - 1));
+    next.addEventListener('click', () => {
+      if (!selected(questions[index])) {
+        const first = questions[index].querySelector('input');
+        first.setCustomValidity('Elige una opción para continuar.');
+        first.reportValidity();
+        return;
+      }
+      if (index < questions.length - 1) showQuestion(index + 1);
+      else grade();
+    });
+    retry.addEventListener('click', () => {
+      quiz.reset();
+      for (const question of questions) {
+        question.disabled = false;
+        question.querySelector('label.right-answer, label.wrong-answer')
+          .classList.remove('right-answer', 'wrong-answer');
+      }
+      quiz.append(actions);
+      score.textContent = '';
+      retry.hidden = true;
+      next.hidden = false;
+      showQuestion(0);
+    });
+    actions.hidden = false;
+    showQuestion(0, false);
+  }
+});

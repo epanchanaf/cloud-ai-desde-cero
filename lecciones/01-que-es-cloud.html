@@ -30,7 +30,7 @@
 <section class="shell lesson-hero">
   <div>
     <a class="back-link" href="../index.html#lecciones"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Lecciones</a>
-    <p class="label">Lección 01 · Fundamentos · 40–50 min</p>
+    <p class="label">Lección 01 · Fundamentos · 55–70 min</p>
     <h1>¿Qué es cloud computing?</h1>
     <p class="intro">Descubre cómo funciona la computación en la nube y qué partes de una aplicación se ejecutan en tu dispositivo.</p>
     <a class="button" href="#laboratorio">Ir a la práctica <svg class="down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -41,77 +41,286 @@
   <aside class="toc" aria-label="Índice">
     <details open>
       <summary>En esta lección</summary>
-      <a href="#seccion-1">1. Comencemos con algo que ya conoces</a><a href="#seccion-2">2. Qué significa computación en la nube</a><a href="#seccion-3">3. Cinco características esenciales según NIST</a><a href="#seccion-4">4. Arquitectura simplificada</a><a href="#seccion-5">5. Comparación: infraestructura propia y nube pública</a><a href="#seccion-6">6. Qué relación hay con Cloud AI</a><a href="#seccion-7">7. Ejercicio práctico (sin proveedor ni gasto)</a><a href="#seccion-8">8. Preguntas de comprensión (responde sin consultar el texto)</a><a href="#seccion-9">Siguiente tema</a><a href="#seccion-10">Fuentes oficiales</a><a href="#laboratorio">Proyecto práctico</a>
+      <a href="#seccion-1">1. El recorrido de un café de $4</a><a href="#seccion-2">2. Qué significa computación en la nube</a><a href="#seccion-3">3. Cinco características de la nube</a><a href="#seccion-4">4. Arquitectura de la aplicación de gastos</a><a href="#seccion-5">5. Infraestructura propia y nube pública</a><a href="#seccion-6">6. ¿Dónde trabaja la inteligencia artificial?</a><a href="#seccion-7">7. Práctica en tu equipo</a><a href="#laboratorio">Práctica descargable</a><a href="#seccion-8">8. Conclusión</a><a href="#seccion-9">Cuestionario · 20 preguntas</a><a href="#seccion-10">Fuentes oficiales</a>
     </details>
   </aside>
-  <article class="article"><p><strong>Pregunta guía:</strong> ¿Dónde se ejecuta realmente una aplicación cuando usa la nube?</p>
-<p><strong>Objetivo:</strong> poder explicar qué es cloud computing, reconocer sus cinco características fundamentales y distinguir qué se ejecuta en el dispositivo de lo que ocurre en un servicio remoto.</p>
-<p><strong>Duración sugerida:</strong> 40–50 minutos (15 teoría, 15 ejercicio, 10–20 preguntas y preparación de reel). Sin facturación, cuenta de Google Cloud ni despliegue.</p>
-<h2 id="seccion-1">1. Comencemos con algo que ya conoces</h2>
-<p>Imagina una app de gastos ficticia. Si registras un café de $4, puedes guardar ese registro en una base de datos del teléfono incluso sin conexión. Si quieres compartir ese gasto con otra persona que tiene otra cuenta, necesitas un mecanismo para sincronizar los registros. Un backend remoto puede autenticar las cuentas, verificar permisos y guardar los datos compartidos.</p>
-<p>La interfaz sigue ejecutándose en el teléfono. La API y la base de datos remota pueden ejecutarse en recursos de nube. Ambos pueden coexistir: la nube no obliga a trasladar todo el procesamiento ni todos los datos.</p>
+  <article class="article"><p><strong>¿Dónde se ejecuta tu aplicación cuando usa la nube?</strong> Sigue un gasto desde tu teléfono hasta otro equipo. Aprenderás a distinguir una operación local, una operación remota y un servicio de nube.</p>
+<p><strong>Duración sugerida de 55–70 minutos</strong>, incluida la práctica y el cuestionario. Puedes trabajar sin conexión, sin cuenta de Google Cloud y sin pagar por servicios.</p>
+<h2 id="seccion-1">1. El recorrido de un café de $4</h2>
+<p>Imagina una aplicación de gastos. Anotas un café de $4 y guardas el dato en tu teléfono. Es una operación <strong>local</strong> porque se realiza en tu dispositivo. Puedes leerlo sin conexión gracias a una <strong>base de datos</strong>, un sistema que permite guardar información organizada y consultarla después.</p>
+<p>Si quieres compartir el gasto con otra persona, tu aplicación puede enviar una copia a un <strong>servidor</strong>, un equipo que recibe solicitudes y responde. La aplicación que envía la solicitud se llama <strong>cliente</strong>. Ambos se comunican por una <strong>red</strong>, una conexión que permite intercambiar datos entre equipos. Cuando el trabajo ocurre en otro equipo, es <strong>remoto</strong>.</p>
+<p>Para que los programas se entiendan, deben acordar qué pueden pedir y cómo recibirán el resultado. Ese acuerdo se llama <strong>interfaz de programación de aplicaciones (API)</strong>. Por ejemplo, la aplicación pide «guardar este gasto» y recibe una confirmación. Si editas tu copia sin conexión, la otra persona seguirá viendo el importe anterior hasta que el cambio llegue al servidor. Mantener al día ambas copias se llama <strong>sincronizar</strong>.</p>
 <h2 id="seccion-2">2. Qué significa computación en la nube</h2>
-<p>Cloud computing es un modelo que permite consumir recursos informáticos configurables de un conjunto compartido mediante una red, bajo demanda, y aprovisionar o liberar capacidad con rapidez, sin gestionar manualmente la infraestructura física para cada solicitud. En la nube pública, el proveedor opera la infraestructura física; una nube privada puede ser operada por la propia organización.</p>
-<p>Esos recursos incluyen:</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">Recurso</th><th scope="col">Qué hace</th><th scope="col">Ejemplo de aplicación</th></tr></thead><tbody><tr><td>Cómputo (compute)</td><td>Ejecuta instrucciones y procesa solicitudes</td><td>Ejecutar una API NestJS o servir un modelo de IA</td></tr><tr><td>Almacenamiento (storage)</td><td>Conserva archivos u objetos</td><td>Guardar imágenes, documentos o archivos del modelo</td></tr><tr><td>Redes (networking)</td><td>Conecta dispositivos y servicios</td><td>Entregar solicitudes de la app a una API</td></tr><tr><td>Bases de datos</td><td>Organiza y consulta datos</td><td>Guardar gastos compartidos, cuentas o registros</td></tr><tr><td>Plataformas y servicios</td><td>Abstraen parte de la infraestructura</td><td>Desplegar un contenedor o consumir una API de un modelo</td></tr></tbody></table></div>
-<p><strong>Importante:</strong> detrás de la nube sí hay centros de datos, servidores, discos, energía, refrigeración y redes físicas. En una nube pública el proveedor opera esa infraestructura; el desarrollador selecciona servicios y los configura. Internet es normalmente el canal de acceso, no la nube misma. Una nube también puede tener conectividad privada.</p>
-<h3>Un servidor remoto no es necesariamente cloud</h3>
-<p>Si ejecutas un servidor web en una computadora de tu casa y lo expones a Internet, tienes un servicio remoto. No basta con que sea accesible por la red para caracterizarlo como nube. El modelo de nube se distingue, además, por el autoservicio, los recursos agrupados, la elasticidad y la medición del uso.</p>
-<h2 id="seccion-3">3. Cinco características esenciales según NIST</h2>
+<p>En la <strong>computación en la nube</strong> (cloud computing) puedes pedir recursos informáticos por la red cuando los necesitas, usarlos y después liberarlos. Un <strong>recurso</strong> es algo que tu programa necesita para funcionar. Por ejemplo, guardar el recibo requiere espacio y sumar los gastos requiere ejecutar instrucciones.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Recurso</th><th scope="col">Para qué sirve</th><th scope="col">Ejemplo</th></tr></thead><tbody><tr><td>Cómputo (compute)</td><td>Ejecutar instrucciones</td><td>Sumar los gastos</td></tr><tr><td>Almacenamiento (storage)</td><td>Conservar archivos</td><td>Guardar fotos de recibos</td></tr><tr><td>Redes (networking)</td><td>Conectar dispositivos y servicios</td><td>Enviar un gasto al servidor</td></tr><tr><td>Bases de datos</td><td>Organizar y consultar información</td><td>Buscar los gastos de diciembre</td></tr></tbody></table></div>
+<p>Piensa en pedir libros de una biblioteca. Usas una parte de una colección compartida y luego la devuelves. La comparación tiene un límite. Un libro físico solo puede estar en un lugar a la vez, mientras que un mismo servidor puede repartir su capacidad entre varias aplicaciones al mismo tiempo.</p>
+<p>Los servidores, discos, redes y programas que hacen posible el servicio son su <strong>infraestructura</strong>. Los edificios donde se alojan los equipos se llaman <strong>centros de datos</strong>. Quien ofrece el servicio es el <strong>proveedor</strong>. Por ejemplo, <strong>Google Cloud</strong> es el conjunto de servicios de Google que permite ejecutar programas, conectar equipos y guardar información en la nube.</p>
+<p>Si instalas un programa en tu computadora y lo haces accesible desde otro dispositivo, ya tienes un servicio remoto para ese dispositivo. Para distinguir una nube, examina cómo se obtienen y se administran los recursos.</p>
+<h2 id="seccion-3">3. Cinco características de la nube</h2>
+<p>El Instituto Nacional de Estándares y Tecnología de Estados Unidos (<strong>NIST</strong>, por sus siglas en inglés) propone cinco características. Aplícalas al ejemplo de guardar fotos.</p>
 <ol>
-<li><strong>Autoservicio bajo demanda (on-demand self-service):</strong> aprovisionar recursos sin requerir intervención manual del proveedor en cada solicitud. Ejemplo: solicitar capacidad de cómputo mediante consola o API.</li>
-<li><strong>Acceso amplio por red (broad network access):</strong> acceder mediante mecanismos de red desde clientes diversos. Puede ser por Internet o una red privada, con los controles adecuados.</li>
-<li><strong>Agrupación de recursos (resource pooling):</strong> el proveedor gestiona un conjunto de recursos y los asigna dinámicamente; la aplicación usa una porción lógica de esa capacidad. Los servicios necesitan aislamiento y controles de seguridad.</li>
-<li><strong>Elasticidad rápida (rapid elasticity):</strong> aumentar o reducir capacidad según la necesidad. Si llega un pico de solicitudes, un servicio preparado para escalar puede usar más instancias y reducirlas cuando baja la carga. No es un comportamiento universal de cada servicio ni una garantía de capacidad ilimitada.</li>
-<li><strong>Servicio medido (measured service):</strong> el uso se mide, supervisa y reporta (tiempo, solicitudes, capacidad o transferencia, por ejemplo). Dependiendo del producto, ese consumo y los recursos reservados influyen en el precio. No todos los servicios se facturan igual.</li>
+<li><strong>Autoservicio bajo demanda.</strong> Pides más espacio cuando lo necesitas sin que un técnico tenga que aprobar o realizar cada ampliación.</li>
+<li><strong>Acceso amplio por red.</strong> Puedes acceder desde distintos equipos, por ejemplo un teléfono y una computadora. Puede ser por Internet o por una red privada que solo admite a determinados usuarios.</li>
+<li><strong>Agrupación de recursos.</strong> El proveedor reúne capacidad de muchos equipos y la reparte entre quienes la necesitan. El espacio liberado por un departamento puede asignarse a otro. Cada uno debe conservar el control sobre sus archivos.</li>
+<li><strong>Elasticidad rápida.</strong> Puedes aumentar o reducir la capacidad con rapidez según el trabajo. Al cierre del mes podrías tener diez copias del programa atendiendo solicitudes y volver a dos al terminar el pico. El ajuste depende del servicio, sus límites y cómo se configure.</li>
+<li><strong>Servicio medido.</strong> El sistema registra el uso, por ejemplo cuánto espacio ocupan tus fotos. Puedes recibir un informe de consumo aunque pagues una cantidad fija por el espacio reservado.</li>
 </ol>
-<p>La diferencia entre <strong>escalabilidad</strong> y <strong>elasticidad</strong>: escalabilidad significa soportar más trabajo aumentando capacidad; elasticidad implica ajustarla dinámicamente a la demanda, aumentando o reduciendo. El ajuste puede requerir configuración, límites y una arquitectura que lo soporte.</p>
-<h2 id="seccion-4">4. Arquitectura simplificada</h2>
-<pre class="codebox"><code>   SIN COMPARTIR                      COMPARTIR (ejemplo)
-   Usuario / App                      Usuario / App
-         │                                   │
-   SQLite del teléfono              HTTPS + autenticación
-   (no requiere red)                         │
-                                     API en la nube
-                                             │
-                                     BD de registros compartidos
-                                             │
-                                     Otra cuenta autorizada</code></pre>
-<p>La flecha que sale del teléfono distingue un camino remoto, no prueba que todo lo remoto sea cloud. En un despliegue de nube auténtico también importan las características del apartado 3. En este ejemplo compartimos un registro ficticio, no dinero, ni enviamos datos reales.</p>
-<h2 id="seccion-5">5. Comparación: infraestructura propia y nube pública</h2>
-<div class="table-scroll"><table><thead><tr><th scope="col">Infraestructura propia tradicional</th><th scope="col">Nube pública</th></tr></thead><tbody><tr><td>Adquieres y mantienes hardware</td><td>Consumes servicios del proveedor</td></tr><tr><td>Planificas capacidad disponible</td><td>Puedes ajustar capacidad según producto y configuración</td></tr><tr><td>Operas espacio físico, energía y hardware</td><td>El proveedor gestiona la infraestructura física</td></tr><tr><td>Costes de inversión, mantenimiento y operación</td><td>Costes de consumo, capacidad, conectividad y servicios</td></tr><tr><td>Control directo del entorno</td><td>Control y responsabilidad dependen del servicio elegido</td></tr></tbody></table></div>
-<p>La nube no elimina tus responsabilidades. La seguridad es una responsabilidad compartida cuyo reparto depende del servicio contratado. Como desarrollador aún debes proteger tus datos, configurar permisos, revisar el comportamiento de la aplicación, vigilar la disponibilidad y estimar costes. Tampoco asegura ser más económica para todos los casos: depende del uso, los requisitos y la arquitectura.</p>
-<h2 id="seccion-6">6. Qué relación hay con Cloud AI</h2>
-<p>Un modelo de IA necesita recursos para ejecutar inferencia: cómputo, memoria, almacenamiento de pesos y, en ciertos casos, aceleradores. Si ejecuta la inferencia directamente en un teléfono hablamos de IA local (on-device); si una app envía una solicitud a un modelo servido en la nube, el cómputo de esa inferencia es remoto.</p>
-<p>Un mismo producto puede combinar ambos caminos. No existe una opción siempre mejor: latencia, privacidad, funcionamiento sin conexión, coste, calidad y capacidad del dispositivo influyen en la decisión. En lecciones posteriores estudiaremos Gemini, Gemma y servicios específicos.</p>
-<h2 id="seccion-7">7. Ejercicio práctico (sin proveedor ni gasto)</h2>
+<p>La <strong>escalabilidad</strong> es la capacidad de atender más trabajo al añadir recursos. Si preparas nuevos servidores durante un mes y consigues atender más consultas, has demostrado escalabilidad. Para demostrar <strong>elasticidad</strong> observa también la rapidez con que aumentas y reduces la capacidad al cambiar la demanda.</p>
+<h2 id="seccion-4">4. Arquitectura de la aplicación de gastos</h2>
+<p>La <strong>arquitectura</strong> describe cómo se organizan y conectan las partes de un sistema. En nuestro ejemplo hay dos caminos.</p>
+<pre class="codebox"><code>Lectura local
+  Teléfono → datos guardados
+
+Lectura compartida
+  Teléfono
+    ↓ Solicitud por red
+  Servidor
+    ↓ Consulta con permiso
+  Base de datos compartida
+    ↓ Respuesta del servidor
+  Teléfono</code></pre>
+<p>El servidor verifica quién eres (<strong>autenticación</strong>) y si tu cuenta tiene permiso para consultar ese gasto (<strong>autorización</strong>). Iniciar sesión demuestra tu identidad. Aún hace falta comprobar el permiso sobre el registro solicitado. Si también hay una foto, la aplicación puede pedirla por separado al servicio de almacenamiento.</p>
+<h2 id="seccion-5">5. Infraestructura propia y nube pública</h2>
+<p>En una <strong>nube pública</strong> el proveedor ofrece recursos de nube a muchas personas y organizaciones. Los permisos determinan quién puede acceder a cada archivo.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Infraestructura propia tradicional</th><th scope="col">Nube pública</th></tr></thead><tbody><tr><td>Compras y mantienes los equipos</td><td>Consumes servicios del proveedor</td></tr><tr><td>Planificas capacidad disponible</td><td>Puedes ajustar capacidad según producto y configuración</td></tr><tr><td>Operas espacio físico, energía y hardware</td><td>El proveedor gestiona la infraestructura física</td></tr><tr><td>Costes de inversión, mantenimiento y operación</td><td>Costes de consumo, capacidad, conectividad y servicios</td></tr><tr><td>Control directo del entorno</td><td>Control y responsabilidad dependen del servicio elegido</td></tr></tbody></table></div>
+<p>La <strong>responsabilidad compartida</strong> es el reparto de tareas de protección entre el proveedor y el cliente. Depende del servicio contratado. Como desarrollador aún debes proteger tus datos, configurar permisos, revisar el comportamiento de la aplicación, comprobar cuándo funciona el servicio y estimar costes. Tampoco asegura ser más económica para todos los casos: depende del uso, los requisitos y la arquitectura.</p>
+<h2 id="seccion-6">6. ¿Dónde trabaja la inteligencia artificial?</h2>
+<p>La <strong>inteligencia artificial (IA)</strong> permite realizar tareas como clasificar recibos a partir de ejemplos. Un <strong>modelo</strong> es un sistema que ha aprendido patrones y puede usarlos para producir una respuesta. Aplicarlo a una foto nueva para decidir si corresponde a transporte o comida se llama <strong>inferencia</strong>. Cuando usas recursos de nube para tareas de inteligencia artificial se habla de <strong>Cloud AI</strong> (inteligencia artificial en la nube).</p>
+<p>Si el modelo y los datos necesarios están en el teléfono, puedes clasificar una foto sin conexión. Si solo están en un servidor, necesitas comunicarte con él. Preparar una imagen en el teléfono o mostrar una respuesta anterior no demuestra que el modelo se haya ejecutado allí.</p>
+<p>Para comparar la espera o <strong>latencia</strong>, mide desde la misma acción hasta que aparece el resultado. En el caso remoto cuenta también el viaje de los datos. Usa las mismas fotos de prueba y distintas condiciones de red. Considera también el consumo de memoria, la privacidad, la calidad del resultado y el coste.</p>
+<h2 id="seccion-7">7. Práctica en tu equipo</h2>
+<p>El programa descargable simula dos recorridos en la misma computadora. Usa <strong>SQLite</strong>, una herramienta que permite guardar y consultar datos dentro de la aplicación, para representar el teléfono. El café se guarda temporalmente en memoria. Otro programa responde con un viaje de taxi ficticio. Ambos se comunican mediante <strong>HTTP</strong>, las reglas que permiten pedir y recibir información en la web. Aquí la solicitud vuelve a tu propio equipo.</p>
 <ol>
-<li>Dibuja dos caminos del ejemplo del café de $4: registro local y registro compartido. Etiqueta dónde se ejecuta la lógica, dónde se guardan los datos y qué flechas requieren conectividad.</li>
-<li>Compara una API local, un servidor propio accesible por Internet y un servicio de nube. Para cada uno identifica quién gestiona la infraestructura física, cómo se aprovisiona capacidad, cómo cambia esa capacidad y cómo se registra el consumo.</li>
-<li>Imagina una API que recibe 1.000 solicitudes en un minuto (escenario ficticio, no resultado medido). Explica qué decisiones tendrías que tomar para soportar este pico en infraestructura propia y en un servicio gestionado con escalado. No supongas que el escalado es automático, instantáneo o gratis en cualquier configuración.</li>
-<li>Dibuja una app móvil con dos rutas de inferencia: modelo local y modelo servido por un backend remoto. ¿Qué ocurre si se pierde la conexión? No atribuyas conectividad offline al modelo remoto.</li>
-<li>Escribe una explicación en tus palabras de 3–4 frases: qué es la nube, qué la distingue de un servidor remoto y por qué importa para Cloud AI.</li>
+<li>Descarga y descomprime el archivo. Necesitas Python 3, que interpreta las instrucciones del programa. Abre una terminal (ventana para escribir órdenes) en la carpeta del ejercicio y ejecuta <code>python3 demo.py</code>.</li>
+<li>Compara la lectura del café de $4 con la respuesta del taxi de $6. Observa qué sigue disponible cuando el programa detiene el servicio del taxi.</li>
+<li>Dibuja los dos caminos. En una aplicación real, marca dónde verificarías el permiso para leer un gasto ajeno y qué paso dependería de la conexión.</li>
+<li>Imagina que llegan 1.000 solicitudes en un minuto. Compara si llegan todas a la vez o repartidas en el minuto. Antes de pedir más capacidad, estima cuánto trabajo requiere cada una y cuántas puede atender tu programa a la vez.</li>
 </ol>
-<p><strong>Evidencia:</strong> conserva tu diagrama y la explicación; si se realizaron únicamente dibujos y razonamiento, registra eso, no un despliegue ni un benchmark.</p>
-<h2 id="seccion-8">8. Preguntas de comprensión (responde sin consultar el texto)</h2>
-<ol>
-<li>¿Por qué no basta con que un servidor esté conectado a Internet para llamarlo cloud computing?</li>
-<li>Si una app móvil consulta una API de nube, ¿qué partes pueden seguir ejecutándose localmente?</li>
-<li>Describe con un ejemplo la diferencia entre escalabilidad y elasticidad.</li>
-<li>¿Qué significa un servicio medido? ¿Implica que todos los servicios cobran solo por petición?</li>
-<li>Si el proveedor opera la infraestructura física, ¿de quién es la responsabilidad de configurar los permisos de los datos de la aplicación?</li>
-<li>¿Qué diferencia hay entre un modelo ejecutado en un teléfono y uno servido en la nube? ¿Qué sucede al perder conectividad?</li>
-</ol>
-<h2 id="seccion-9">Siguiente tema</h2>
-<p><a href="02-modelos-nube.html">Lección 02: Nube pública, privada e híbrida →</a></p>
+<p>Guarda tu dibujo y el resultado. La práctica muestra una lectura independiente y una respuesta fija. No envía cambios entre usuarios ni prueba un servicio real de Google Cloud.</p>
+<section class="practice" id="laboratorio"><h2>Práctica descargable</h2><p>El archivo comprimido incluye el programa y una guía. Usa Python 3 para ejecutarlo en tu equipo sin conexión ni cuenta de Google Cloud.</p><a class="action" href="../descargas/01-local-vs-remoto.zip" download>Descargar la guía y el programa (.zip)</a></section>
+<h2 id="seccion-8">8. Conclusión</h2>
+<p>Volvamos al café. Puedes anotarlo en tu teléfono, enviar una copia a un servidor y consultar un gasto compartido. Para distinguir qué es local y qué es remoto, identifica dónde se guarda cada dato y qué equipo ejecuta cada tarea. La misma pregunta sirve para saber si un modelo puede clasificar tus recibos cuando pierdes la conexión.</p>
+<p>Reconoces una nube por el autoservicio, el acceso por red, la agrupación de recursos, la elasticidad rápida y la medición del uso. Un servidor que responde por Internet solo demuestra una parte de ese recorrido. Aunque el proveedor mantenga los equipos, tu aplicación sigue teniendo que comprobar quién puede leer el recibo.</p>
+<p>En la <a href="02-modelos-nube.html">lección 02</a> seguiremos el recibo del café para distinguir la nube pública, la privada y la híbrida. Si una universidad contrata una nube ofrecida a muchas organizaciones, ¿quién podrá ver la foto del recibo?</p>
+<h2 id="seccion-9">Cuestionario · 20 preguntas</h2>
+<p>Dificultad alta. Elige una de las cinco opciones en cada caso. Solo una es correcta. Cada acierto vale un punto. Al terminar podrás revisar tus respuestas y la explicación de cada caso.</p>
+<form class="quiz" autocomplete="off">
+<div class="quiz-score" role="status" tabindex="-1"></div>
+<fieldset data-key="C">
+<legend><span>Pregunta 1 de 20</span>Una universidad ofrece espacio por red, mide el uso y reasigna discos entre departamentos. Un técnico aprueba cada solicitud y ampliar el espacio tarda semanas. ¿Qué dos características quedan en duda por motivos distintos?</legend>
+<label><input type="radio" name="p1" value="A" required><span><b>A.</b> Acceso por red y medición del uso.</span></label>
+<label><input type="radio" name="p1" value="B" required><span><b>B.</b> Agrupación de recursos y acceso por red.</span></label>
+<label><input type="radio" name="p1" value="C" required><span><b>C.</b> Autoservicio bajo demanda y elasticidad rápida.</span></label>
+<label><input type="radio" name="p1" value="D" required><span><b>D.</b> Medición del uso y autoservicio bajo demanda.</span></label>
+<label><input type="radio" name="p1" value="E" required><span><b>E.</b> Elasticidad rápida y agrupación de recursos.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> La aprobación manual impide obtener espacio por cuenta propia y las semanas de espera contradicen el ajuste rápido. Los otros tres rasgos sí aparecen.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 2 de 20</span>Un equipo publica en Internet un programa instalado en una sola computadora. Responde a teléfonos y navegadores, y registra cuántas consultas recibe. ¿Qué falta demostrar para identificar las cinco características de la nube?</legend>
+<label><input type="radio" name="p2" value="A" required><span><b>A.</b> Que admite solicitudes desde distintas redes, ajusta su capacidad y registra el consumo.</span></label>
+<label><input type="radio" name="p2" value="B" required><span><b>B.</b> Que permite pedir recursos sin intermediarios, los agrupa y ajusta la capacidad con rapidez.</span></label>
+<label><input type="radio" name="p2" value="C" required><span><b>C.</b> Que mide consultas por dispositivo, comparte recursos y permite pedirlos sin intermediarios.</span></label>
+<label><input type="radio" name="p2" value="D" required><span><b>D.</b> Que cada usuario paga por cada consulta y dispone de un equipo exclusivo.</span></label>
+<label><input type="radio" name="p2" value="E" required><span><b>E.</b> Que un proveedor externo aloja el programa, administra las cuentas y comparte capacidad.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> La red y el recuento de consultas están documentados. Faltan pruebas de autoservicio, agrupación y elasticidad.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 3 de 20</span>Una aplicación soporta el triple de trabajo después de añadir equipos durante un mes de preparación. Los equipos quedan activos al bajar la demanda. ¿Qué demuestran esos datos?</legend>
+<label><input type="radio" name="p3" value="A" required><span><b>A.</b> Elasticidad rápida en ambos sentidos.</span></label>
+<label><input type="radio" name="p3" value="B" required><span><b>B.</b> Medición del consumo, porque el equipo conoce el tiempo de preparación.</span></label>
+<label><input type="radio" name="p3" value="C" required><span><b>C.</b> Autoservicio, porque la capacidad final es mayor.</span></label>
+<label><input type="radio" name="p3" value="D" required><span><b>D.</b> Ausencia de escalabilidad, porque la preparación fue manual.</span></label>
+<label><input type="radio" name="p3" value="E" required><span><b>E.</b> Escalabilidad demostrada, sin evidencia de elasticidad rápida.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> La ampliación permitió atender más trabajo. No se observó un ajuste rápido de subida y bajada según la demanda.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 4 de 20</span>Dos departamentos usan espacio de un conjunto común. Uno libera 30 unidades y el otro recibe esas mismas unidades. ¿Qué característica demuestra directamente la reasignación, aunque no conozcas su velocidad?</legend>
+<label><input type="radio" name="p4" value="A" required><span><b>A.</b> Agrupación de recursos.</span></label>
+<label><input type="radio" name="p4" value="B" required><span><b>B.</b> Elasticidad rápida.</span></label>
+<label><input type="radio" name="p4" value="C" required><span><b>C.</b> Autoservicio bajo demanda.</span></label>
+<label><input type="radio" name="p4" value="D" required><span><b>D.</b> Medición del uso por departamento.</span></label>
+<label><input type="radio" name="p4" value="E" required><span><b>E.</b> Acceso desde distintos dispositivos.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> La capacidad vuelve al conjunto y se asigna a otro consumidor. No se indica el tiempo necesario ni quién inició el cambio.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 5 de 20</span>El proveedor informa cada mes del espacio utilizado por cada equipo y cobra una cuota fija que incluye una cantidad reservada. ¿Qué conclusión se sostiene?</legend>
+<label><input type="radio" name="p5" value="A" required><span><b>A.</b> El cobro fijo descarta la medición del servicio.</span></label>
+<label><input type="radio" name="p5" value="B" required><span><b>B.</b> El informe demuestra que el espacio se amplía automáticamente.</span></label>
+<label><input type="radio" name="p5" value="C" required><span><b>C.</b> La cantidad reservada prueba que no existe un conjunto compartido.</span></label>
+<label><input type="radio" name="p5" value="D" required><span><b>D.</b> El servicio mide el consumo aunque el precio no sea proporcional a cada uso.</span></label>
+<label><input type="radio" name="p5" value="E" required><span><b>E.</b> Cada unidad registrada genera necesariamente un cobro adicional.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> Medir describe cómo se observa el uso. La manera de calcular la factura depende del acuerdo de precios.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 6 de 20</span>Una institución usa una red interna para acceder desde computadoras y teléfonos a recursos que solicita y libera por su cuenta. La red impide entrar desde Internet. ¿Qué puedes afirmar acerca del acceso por red?</legend>
+<label><input type="radio" name="p6" value="A" required><span><b>A.</b> Falta porque solo admite usuarios de la institución.</span></label>
+<label><input type="radio" name="p6" value="B" required><span><b>B.</b> Se cumple únicamente al activar una dirección pública.</span></label>
+<label><input type="radio" name="p6" value="C" required><span><b>C.</b> Puede cumplirse dentro de la red interna mediante distintos dispositivos.</span></label>
+<label><input type="radio" name="p6" value="D" required><span><b>D.</b> Se demuestra solo si cada solicitud produce un cobro.</span></label>
+<label><input type="radio" name="p6" value="E" required><span><b>E.</b> La red interna prueba por sí sola las cinco características.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> La conectividad puede ser privada. El acceso por red describe cómo se llega a los recursos y desde qué dispositivos se pueden usar.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 7 de 20</span>Un estudiante abre una página, elige cuánto espacio necesita y lo recibe al instante. Detrás de la página una persona debe aprobar cada pedido, aunque lo haga muy rápido. ¿Qué evidencia cambia al conocer ese detalle?</legend>
+<label><input type="radio" name="p7" value="A" required><span><b>A.</b> La rapidez deja de ser compatible con cualquier ajuste de capacidad.</span></label>
+<label><input type="radio" name="p7" value="B" required><span><b>B.</b> La entrega rápida deja de ser prueba de autoservicio sin intervención manual.</span></label>
+<label><input type="radio" name="p7" value="C" required><span><b>C.</b> La página deja de permitir acceso por red.</span></label>
+<label><input type="radio" name="p7" value="D" required><span><b>D.</b> Se demuestra que el espacio no procede de un conjunto de recursos.</span></label>
+<label><input type="radio" name="p7" value="E" required><span><b>E.</b> Se demuestra que nadie puede medir el consumo.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> La duración del trámite y la necesidad de una aprobación humana en cada pedido son cuestiones diferentes.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 8 de 20</span>Dos servicios reciben el mismo aumento de consultas. Uno mantiene diez copias activas de su programa todo el día. El otro pasa de dos a diez en minutos y vuelve a dos al terminar el pico. ¿Qué diferencia muestra la segunda estrategia?</legend>
+<label><input type="radio" name="p8" value="A" required><span><b>A.</b> La capacidad asignada se ajusta en ambos sentidos según el trabajo.</span></label>
+<label><input type="radio" name="p8" value="B" required><span><b>B.</b> El tiempo de respuesta de cada consulta siempre será menor.</span></label>
+<label><input type="radio" name="p8" value="C" required><span><b>C.</b> El coste del segundo servicio siempre será inferior.</span></label>
+<label><input type="radio" name="p8" value="D" required><span><b>D.</b> Solo el segundo puede medir las consultas recibidas.</span></label>
+<label><input type="radio" name="p8" value="E" required><span><b>E.</b> El primer servicio carece necesariamente de acceso por red.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> El segundo muestra elasticidad. Sin medir tiempos de respuesta ni conocer los precios, no se pueden deducir esos dos resultados.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 9 de 20</span>Un teléfono guarda gastos en su memoria. El servidor guarda una copia solo al recibir una orden de compartir. Sin conexión, cambias un gasto de $4 a $7 y todavía no lo has enviado. ¿Cuál es el estado coherente si antes ambos tenían $4?</legend>
+<label><input type="radio" name="p9" value="A" required><span><b>A.</b> Las dos copias muestran $7 porque pertenecen a la misma cuenta.</span></label>
+<label><input type="radio" name="p9" value="B" required><span><b>B.</b> El teléfono recupera automáticamente los $4 del servidor.</span></label>
+<label><input type="radio" name="p9" value="C" required><span><b>C.</b> El servidor pierde el registro anterior hasta que vuelva la red.</span></label>
+<label><input type="radio" name="p9" value="D" required><span><b>D.</b> El servidor muestra $7 y el teléfono conserva $4.</span></label>
+<label><input type="radio" name="p9" value="E" required><span><b>E.</b> El teléfono muestra $7 y el servidor conserva $4 hasta recibir el cambio.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> Cambiar un dato local y comunicar ese cambio son operaciones distintas. La cuenta compartida no transmite la edición por sí sola.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 10 de 20</span>En la práctica, el programa obtiene el registro «Taxi ficticio» comunicándose con otro programa en el mismo equipo. Al detener ese servicio, aún se puede leer «Café». ¿Qué prueba realmente el experimento?</legend>
+<label><input type="radio" name="p10" value="A" required><span><b>A.</b> Que un proveedor de nube duplicó correctamente los dos registros.</span></label>
+<label><input type="radio" name="p10" value="B" required><span><b>B.</b> Que el teléfono real conserva gastos después de reiniciarse.</span></label>
+<label><input type="radio" name="p10" value="C" required><span><b>C.</b> Que una avería de Internet provocó el fallo observado.</span></label>
+<label><input type="radio" name="p10" value="D" required><span><b>D.</b> Que la lectura de «Café» puede realizarse sin que responda el servicio del taxi.</span></label>
+<label><input type="radio" name="p10" value="E" required><span><b>E.</b> Que el servicio remoto de Google falló pero su almacenamiento siguió disponible.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> El experimento detiene un servicio simulado en la misma computadora. Permite observar la independencia de las dos lecturas.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 11 de 20</span>Alguien afirma que la práctica demuestra que las ediciones se comparten entre usuarios. ¿Qué observación adicional sería necesaria para respaldar esa afirmación?</legend>
+<label><input type="radio" name="p11" value="A" required><span><b>A.</b> Comprobar que el programa puede leer dos veces el mismo taxi.</span></label>
+<label><input type="radio" name="p11" value="B" required><span><b>B.</b> Cambiar un dato desde una cuenta y comprobar que otra autorizada recibe exactamente esa modificación.</span></label>
+<label><input type="radio" name="p11" value="C" required><span><b>C.</b> Verificar que el servicio devuelve una respuesta antes de apagarlo.</span></label>
+<label><input type="radio" name="p11" value="D" required><span><b>D.</b> Comprobar que el registro del café sigue legible tras detener el servicio.</span></label>
+<label><input type="radio" name="p11" value="E" required><span><b>E.</b> Sumar los importes del café y el taxi sin cambiar los originales.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> Leer una respuesta fija no prueba que una edición se guarde ni se propague. Hace falta seguir un cambio identificable hasta su destino.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 12 de 20</span>Un equipo quiere demostrar que su aplicación sigue funcionando sin conexión. Abre una pantalla ya cargada y lee el último informe. ¿Qué prueba distingue mejor una lectura guardada de una nueva operación local?</legend>
+<label><input type="radio" name="p12" value="A" required><span><b>A.</b> Volver a abrir la misma pantalla sin modificar nada.</span></label>
+<label><input type="radio" name="p12" value="B" required><span><b>B.</b> Activar la red y comparar el informe con el servidor.</span></label>
+<label><input type="radio" name="p12" value="C" required><span><b>C.</b> Cerrar la aplicación y comprobar si al abrirla vuelve a aparecer el mismo informe.</span></label>
+<label><input type="radio" name="p12" value="D" required><span><b>D.</b> Desconectar la red, crear un gasto nuevo y comprobar que se guarda y se puede volver a leer.</span></label>
+<label><input type="radio" name="p12" value="E" required><span><b>E.</b> Medir el tiempo que tarda en mostrarse el informe anterior.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> El gasto creado durante la desconexión no podía estar en el informe anterior. Guardarlo y leerlo prueba una operación local nueva.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 13 de 20</span>Un teléfono prepara una foto, la envía y recibe una categoría calculada por un modelo que solo está en el servidor. El teléfono muestra el resultado. ¿Dónde ocurre la inferencia que asigna la categoría?</legend>
+<label><input type="radio" name="p13" value="A" required><span><b>A.</b> En la pantalla, al mostrar la categoría.</span></label>
+<label><input type="radio" name="p13" value="B" required><span><b>B.</b> En la red, durante el envío de la foto.</span></label>
+<label><input type="radio" name="p13" value="C" required><span><b>C.</b> En el servidor, al aplicar el modelo a la foto.</span></label>
+<label><input type="radio" name="p13" value="D" required><span><b>D.</b> En el teléfono, al preparar la imagen para enviarla.</span></label>
+<label><input type="radio" name="p13" value="E" required><span><b>E.</b> En ambos equipos, por el hecho de participar en la solicitud.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> La inferencia es la ejecución del modelo para obtener la predicción. Preparar datos y presentar el resultado son tareas diferentes.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 14 de 20</span>La aplicación incluye un modelo en el teléfono para clasificar gastos y usa otro en la nube para redactar informes. Se corta la conexión antes de introducir un gasto. Todos los datos necesarios para clasificar están en el teléfono. ¿Qué operación puede completarse con lo indicado?</legend>
+<label><input type="radio" name="p14" value="A" required><span><b>A.</b> Clasificar el gasto nuevo y dejar pendiente la redacción remota.</span></label>
+<label><input type="radio" name="p14" value="B" required><span><b>B.</b> Generar el informe nuevo con el modelo remoto y retrasar la clasificación.</span></label>
+<label><input type="radio" name="p14" value="C" required><span><b>C.</b> Enviar el gasto al servidor y leer después su clasificación local.</span></label>
+<label><input type="radio" name="p14" value="D" required><span><b>D.</b> Usar el informe anterior como prueba de una nueva inferencia remota.</span></label>
+<label><input type="radio" name="p14" value="E" required><span><b>E.</b> Ejecutar el modelo de informes en el teléfono por tener instalado el de clasificación.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> Cada modelo tiene una tarea y un lugar de ejecución. Tener un modelo local no instala el otro ni sustituye la conexión.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 15 de 20</span>Dos versiones de una aplicación usan el mismo modelo. La primera lo ejecuta en el teléfono, la segunda en un servidor. ¿Qué comparación permite evaluar mejor la espera que experimenta una persona?</legend>
+<label><input type="radio" name="p15" value="A" required><span><b>A.</b> Comparar solo el tamaño de los dos archivos del modelo.</span></label>
+<label><input type="radio" name="p15" value="B" required><span><b>B.</b> Cronometrar la primera desde el inicio y la segunda desde que el servidor ya recibió los datos.</span></label>
+<label><input type="radio" name="p15" value="C" required><span><b>C.</b> Comparar la velocidad de la red con la cantidad de memoria del teléfono.</span></label>
+<label><input type="radio" name="p15" value="D" required><span><b>D.</b> Medir solo la duración del cálculo interno de cada modelo.</span></label>
+<label><input type="radio" name="p15" value="E" required><span><b>E.</b> Medir desde la misma acción hasta mostrar la respuesta en ambos casos, con entradas equivalentes y varias condiciones de red.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> La espera percibida incluye enviar y recibir datos si la ruta es remota. Los dos recorridos necesitan puntos de inicio y fin comparables.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 16 de 20</span>El proveedor mantiene los equipos y la aplicación decide qué gastos ve cada cuenta. Un usuario inicia sesión con su cuenta y logra consultar los gastos ajenos cambiando el número solicitado. ¿Qué revisión aborda directamente el problema descrito?</legend>
+<label><input type="radio" name="p16" value="A" required><span><b>A.</b> Aumentar el espacio reservado para la base de datos.</span></label>
+<label><input type="radio" name="p16" value="B" required><span><b>B.</b> Pedir al proveedor que reemplace el servidor físico.</span></label>
+<label><input type="radio" name="p16" value="C" required><span><b>C.</b> Comprobar si la aplicación registra el número de solicitudes.</span></label>
+<label><input type="radio" name="p16" value="D" required><span><b>D.</b> Verificar de nuevo que la contraseña permite iniciar sesión.</span></label>
+<label><input type="radio" name="p16" value="E" required><span><b>E.</b> Comprobar en cada lectura si esa cuenta tiene permiso sobre el gasto solicitado.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> La identidad ya está comprobada. El fallo está en permitir una operación sobre un registro ajeno sin verificar la autorización.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 17 de 20</span>Una organización recibe 1.000 solicitudes en un minuto. Una persona propone duplicar la capacidad basándose solo en esa cifra. ¿Qué información ayudaría más a determinar si hace falta?</legend>
+<label><input type="radio" name="p17" value="A" required><span><b>A.</b> El tiempo habitual de respuesta de una solicitud aislada y la duración del contrato.</span></label>
+<label><input type="radio" name="p17" value="B" required><span><b>B.</b> El número de cuentas creadas y las consultas acumuladas durante el último año.</span></label>
+<label><input type="radio" name="p17" value="C" required><span><b>C.</b> Cómo se distribuyen las solicitudes en ese minuto, cuánto trabajo exige cada una y qué puede atender la capacidad actual.</span></label>
+<label><input type="radio" name="p17" value="D" required><span><b>D.</b> El total de equipos del proveedor y cuántos datos podría guardar cada uno.</span></label>
+<label><input type="radio" name="p17" value="E" required><span><b>E.</b> El promedio mensual de consultas y el espacio que ocupan los recibos guardados.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> El mismo total puede llegar de golpe o de forma uniforme. El trabajo por solicitud y la capacidad disponible determinan si se forma una espera.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 18 de 20</span>Una plataforma reduce de ocho a dos las copias activas de un programa durante la noche. La factura mensual se mantiene. ¿Cómo interpretar ambas observaciones?</legend>
+<label><input type="radio" name="p18" value="A" required><span><b>A.</b> El ajuste no ocurrió porque la factura no disminuyó.</span></label>
+<label><input type="radio" name="p18" value="B" required><span><b>B.</b> La capacidad puede variar aunque existan pagos fijos, recursos reservados u otros consumos.</span></label>
+<label><input type="radio" name="p18" value="C" required><span><b>C.</b> La factura demuestra que se dejaron de medir las solicitudes.</span></label>
+<label><input type="radio" name="p18" value="D" required><span><b>D.</b> El ajuste prueba que todo el almacenamiento disminuyó en la misma proporción.</span></label>
+<label><input type="radio" name="p18" value="E" required><span><b>E.</b> Reducir el número de copias elimina los gastos de red restantes.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> La capacidad de ejecución es solo una parte del coste. Una factura total no mide por separado el ajuste de cada recurso.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 19 de 20</span>Una aplicación permite consultar gastos y conserva las fotos de los recibos. Los textos siguen apareciendo, pero las fotos faltan incluso en consultas nuevas. ¿Qué comprobarías primero para aislar el problema?</legend>
+<label><input type="radio" name="p19" value="A" required><span><b>A.</b> La duración media de las consultas que sí devuelven los textos de los gastos.</span></label>
+<label><input type="radio" name="p19" value="B" required><span><b>B.</b> El número de cuentas que pueden abrir la pantalla inicial del programa.</span></label>
+<label><input type="radio" name="p19" value="C" required><span><b>C.</b> La capacidad de la base de datos para ordenar los gastos por fecha.</span></label>
+<label><input type="radio" name="p19" value="D" required><span><b>D.</b> La ruta de lectura de los archivos y los permisos de acceso a las fotos, por separado de la consulta de gastos.</span></label>
+<label><input type="radio" name="p19" value="E" required><span><b>E.</b> Los permisos de escritura de quien registró los importes de los gastos.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> La consulta de datos y la recuperación de archivos pueden seguir recorridos distintos. La prueba propuesta examina la parte que difiere.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 20 de 20</span>En una demostración se ve que un programa pide espacio por su cuenta, accede por red, lo recibe de un conjunto común y lo libera en segundos. ¿Qué evidencia completa la comprobación de las cinco características?</legend>
+<label><input type="radio" name="p20" value="A" required><span><b>A.</b> Un informe del espacio efectivamente utilizado y de cómo cambia al liberar recursos.</span></label>
+<label><input type="radio" name="p20" value="B" required><span><b>B.</b> Un contrato que identifica al propietario del edificio.</span></label>
+<label><input type="radio" name="p20" value="C" required><span><b>C.</b> Una segunda solicitud desde otro teléfono conectado a la misma red.</span></label>
+<label><input type="radio" name="p20" value="D" required><span><b>D.</b> Otra ampliación rápida del espacio disponible.</span></label>
+<label><input type="radio" name="p20" value="E" required><span><b>E.</b> Una lista de departamentos que utilizan el conjunto común.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> Las cuatro observaciones ya cubren autoservicio, red, agrupación y ajuste rápido. Falta comprobar que el uso se mide.</p></details>
+</fieldset>
+<div class="quiz-actions" hidden>
+<button type="button" class="button" data-prev>Anterior</button>
+<button type="button" class="button primary" data-next>Siguiente</button>
+<button type="button" class="button primary" data-retry hidden>Volver a intentar</button>
+</div>
+</form>
 <h2 id="seccion-10">Fuentes oficiales</h2>
 <ul>
-<li><a href="https://cloud.google.com/learn/what-is-cloud-computing?hl=es-419">Google Cloud: ¿Qué es la computación en la nube?</a>, consultado el 26/12/2026.</li>
-<li><a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145 (2011): The NIST Definition of Cloud Computing</a>, consultado el 26/12/2026. Referencia conceptual de las cinco características; no es una guía de productos Google.</li>
+<li><a href="https://cloud.google.com/learn/what-is-cloud-computing?hl=es-419">Google Cloud: ¿Qué es la computación en la nube?</a>, consultado el 30/12/2026.</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145 (2011): The NIST Definition of Cloud Computing</a>, consultado el 30/12/2026. Referencia conceptual de las cinco características.</li>
 </ul>
 <ul>
-<li><a href="https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate">Google Cloud: responsabilidades compartidas y destino compartido</a>, consultado el 26/12/2026.</li>
-</ul><section class="practice" id="laboratorio"><h2>Proyecto práctico descargable</h2><p>Ejecuta una simulación local de datos del dispositivo y respuesta de un servicio HTTP. Sin cuenta Google Cloud, sin facturación y sin datos propios.</p><a class="action" href="../descargas/01-local-vs-remoto.zip">Descargar demo Python y guía (.zip)</a></section></article>
+<li><a href="https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate">Google Cloud: responsabilidades compartidas y destino compartido</a>, consultado el 30/12/2026.</li>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/what-is-ml">Google para desarrolladores, cómo aprende un modelo a partir de ejemplos</a>, consultado el 30/12/2026.</li>
+</ul></article>
 </div>
 <div class="shell pagination"><a class="text-button" href="../index.html#lecciones"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Todas las lecciones</a><a class="button" href="02-modelos-nube.html">Siguiente lección <svg class="right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </main>
