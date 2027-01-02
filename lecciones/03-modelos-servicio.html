@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lección 03 · ¿Quién mantiene tu aplicación en la nube? · Cloud AI desde cero</title>
+  <meta name="description" content="Compara una máquina alquilada, una plataforma para tu código y una aplicación lista para usar. ¿Quién se ocupa de cada tarea?">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="preload" href="../assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html#inicio"><img src="../assets/mark.svg" width="42" height="35" alt="">Cloud AI desde cero</a>
+    <button class="round toggle" aria-controls="navigation" aria-expanded="false" aria-label="Abrir menú"><svg class="menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    <nav id="navigation" aria-label="Principal">
+      <a href="../index.html#inicio">Inicio</a>
+      <a href="../index.html#lecciones">Lecciones</a>
+      <a href="../index.html#practicas">Prácticas</a>
+      <a class="mobile-profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <button class="round theme" aria-label="Cambiar tema"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+    <a class="button profile" href="https://epanchanaf.github.io/">Mi portafolio <svg class="external" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<main id="contenido">
+<section class="shell lesson-hero">
+  <div>
+    <a class="back-link" href="../index.html#lecciones"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Lecciones</a>
+    <p class="label">Lección 03 · Fundamentos · 60–75 min</p>
+    <h1>¿Quién mantiene tu aplicación en la nube?</h1>
+    <p class="intro">Compara una máquina alquilada, una plataforma para tu código y una aplicación lista para usar. ¿Quién se ocupa de cada tarea?</p>
+    <a class="button" href="#laboratorio">Ir a la práctica <svg class="down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <img src="../assets/servicios.svg" width="510" height="220" alt="">
+</section>
+<div class="shell layout">
+  <aside class="toc" aria-label="Índice">
+    <details open>
+      <summary>En esta lección</summary>
+      <a href="#seccion-1">Resumen de la lección 02</a><a href="#seccion-2">1. Tres maneras de resolver la misma tarea</a><a href="#seccion-3">2. Alquilar una computadora</a><a href="#seccion-4">3. Entregar tu programa</a><a href="#seccion-5">4. Usar una aplicación terminada</a><a href="#seccion-6">5. ¿Qué significa «sin servidor»?</a><a href="#seccion-7">6. Sigue la responsabilidad</a><a href="#laboratorio">7. Práctica · Detecta el error</a><a href="#seccion-9">8. Conclusión</a><a href="#seccion-10">Cuestionario · 20 preguntas</a><a href="#seccion-11">Fuentes oficiales</a>
+    </details>
+  </aside>
+  <article class="article"><section class="practice"><h2 id="seccion-1">Resumen de la lección 02</h2>
+<p>La universidad guarda la foto de un café de $4. En una <strong>nube pública</strong>, el proveedor ofrece recursos a muchas organizaciones. En una <strong>privada</strong>, reserva la nube para una sola. En el caso <strong>híbrido</strong>, dos nubes conectadas intercambian los totales permitidos y los recibos originales se quedan en la privada. Los permisos determinan quién puede ver cada foto.</p>
+<p>Ahora mantén fija la elección de nube pública. Mañana hay que corregir cómo se suman los gastos y actualizar el sistema que ejecuta el programa. ¿Qué le corresponde hacer a la universidad en cada caso?</p>
+<p><a href="02-modelos-nube.html">Repasar la lección 02</a></p></section>
+<h2 id="seccion-2">1. Tres maneras de resolver la misma tarea</h2>
+<p>La oficina de Finanzas recibe tres gastos de prueba. Dos viajes de $2,50 y $3,50 suman $6. Con el café, el informe debe mostrar <strong>$10</strong>. Hay tres caminos posibles. El equipo puede alquilar una computadora para instalar su programa, entregar sus instrucciones al proveedor para que las ejecute o usar una hoja de cálculo ya disponible.</p>
+<p>El <strong>código</strong> es el conjunto de instrucciones que escribe el equipo para que el programa haga el cálculo. Al reparto de trabajo entre cliente y proveedor lo llamamos <strong>modelo de servicio</strong>. Para reconocerlo, identifica qué recibe el cliente y qué puede modificar. El <strong>modelo de despliegue</strong> estudiado antes responde otra pregunta, a quién se ofrece la nube y cómo se relacionan los entornos. Una misma nube pública admite distintos modelos de servicio.</p>
+<p>Imagina una cena. Puedes alquilar una cocina, llevar tu receta a una cocina que se encarga de los equipos o pedir un plato del menú. En el primer caso eliges y usas los utensilios. En el último todavía escoges el plato y avisas de alergias. La analogía tiene un límite. Una aplicación requiere revisiones continuas, especialmente cuando cambian los datos o quién puede consultarlos.</p>
+<h2 id="seccion-3">2. Alquilar una computadora</h2>
+<p>El programa antiguo de la universidad requiere instalar una pieza especial del <strong>sistema operativo</strong>, el programa básico que administra memoria, archivos y otros programas. El equipo necesita decidir qué versión instalar y cuándo actualizarla.</p>
+<p>Una <strong>máquina virtual</strong> (VM, del inglés virtual machine) es una computadora creada mediante programas sobre un equipo físico. Tiene memoria, capacidad para ejecutar instrucciones y un sistema operativo propio. Varios equipos virtuales pueden usar el mismo equipo físico. La universidad puede administrar su máquina virtual sin tocar ese equipo físico.</p>
+<p>Este reparto se llama <strong>infraestructura como servicio</strong> (IaaS, Infrastructure as a Service). <strong>Compute Engine</strong> es el servicio de Google Cloud que, entre otras opciones, permite crear y administrar máquinas virtuales. En el caso de una máquina que gestionas tú, Google mantiene el equipo físico. Tú eliges la capacidad, instalas el programa, organizas las actualizaciones del sistema y compruebas que puedas recuperar los datos.</p>
+<p>Si un técnico automatiza las actualizaciones de tu máquina, la tarea puede hacerse sola. El equipo sigue siendo responsable de verificar que se ejecutó y que el programa funciona después del cambio.</p>
+<h2 id="seccion-4">3. Entregar tu programa</h2>
+<p>Supón que reescribes el programa y ya no necesitas modificar el sistema operativo. Quieres conservar tu regla de aprobación de gastos y que el proveedor atienda los servidores. Una <strong>plataforma</strong> es un entorno preparado para ejecutar aplicaciones. En la <strong>plataforma como servicio</strong> (PaaS, Platform as a Service), el cliente aporta su aplicación y el proveedor administra los equipos y el entorno que ofrece para ejecutarla.</p>
+<p>El programa utiliza una <strong>biblioteca</strong>, código reutilizable que en este caso ayuda a leer archivos de gastos. Puedes preparar una <strong>imagen de contenedor</strong>, un paquete con el programa y los componentes que necesita. Al ejecutar ese paquete se crea un <strong>contenedor</strong>, un entorno separado donde trabaja el programa. La computadora que ejecuta el contenedor se llama <strong>anfitrión</strong>. La imagen se parece a la receta y el contenedor a una preparación en marcha.</p>
+<p><strong>Cloud Run</strong> es un servicio de Google Cloud que permite ejecutar aplicaciones sin administrar directamente los servidores. Aquí la universidad aporta su propia imagen. Google opera la plataforma y el equipo corrige la fórmula, actualiza las bibliotecas que incluyó en el paquete y entrega una imagen nueva cuando corresponde. El límite exacto depende del servicio y de qué incluyas.</p>
+<h2 id="seccion-5">4. Usar una aplicación terminada</h2>
+<p>Si Finanzas solo necesita sumar y revisar unas filas, podría abrir <strong>Hojas de cálculo de Google</strong> (Google Sheets), una aplicación para organizar datos en filas y columnas, aplicar fórmulas y colaborar. Forma parte de Google Workspace, el conjunto de aplicaciones de trabajo de Google.</p>
+<p>En el <strong>software como servicio</strong> (SaaS, Software as a Service), recibes una aplicación lista para usar que mantiene el proveedor. Si la universidad cambia una fórmula o configura quién puede editar la hoja, sigue consumiendo la misma aplicación. Es distinto de entregar al proveedor un programa propio para que lo ejecute.</p>
+<p>Por ejemplo, si la fórmula solo incluye los dos viajes, mostrará $6. La persona que creó la hoja debe incluir también el café. Si existe un defecto en el programa de hojas de cálculo, corresponde al proveedor corregirlo. La cifra equivocada por sí sola no indica dónde está el error.</p>
+<h2 id="seccion-6">5. ¿Qué significa «sin servidor»?</h2>
+<p>A veces el programa recibe cien informes juntos y luego pasa horas sin trabajo. El equipo quiere que el servicio ajuste la capacidad sin preparar una lista de máquinas. <strong>Serverless</strong> (literalmente, «sin servidor») describe una manera de ejecutar código en la que el proveedor administra los servidores y se encarga del ajuste de capacidad según el servicio y su configuración. Los servidores físicos siguen ejecutando las instrucciones.</p>
+<p>Una <strong>instancia</strong> es una copia del programa en ejecución. En un servicio de Cloud Run con ajuste automático y mínimo de cero, el número de instancias puede bajar a cero tras un periodo sin solicitudes. Iniciar una copia para la siguiente solicitud puede añadir espera. Si configuras un mínimo de una, mantienes capacidad preparada y puede haber coste durante la inactividad. Tampoco se garantiza que todas las solicitudes de un pico se atiendan inmediatamente.</p>
+<p>Cloud Run ilustra dos ideas compatibles. Es una plataforma administrada para tu aplicación y ofrece ejecución sin tener que administrar servidores. IaaS, PaaS y SaaS describen qué recibes. Serverless explica cómo se opera la ejecución. Llegar a cero es una posibilidad de ciertas configuraciones. Los archivos guardados aparte pueden seguir generando costes aunque no haya ninguna instancia activa.</p>
+<h2 id="seccion-7">6. Sigue la responsabilidad</h2>
+<p>Una <strong>capa</strong> es una parte del sistema con una función concreta. Lee de abajo hacia arriba para ver qué necesita el cálculo del informe.</p>
+<pre class="codebox"><code>Informe de $10
+       ↑
+Regla de suma y permisos
+       ↑
+Programa y bibliotecas
+       ↑
+Sistema operativo
+       ↑
+Equipo físico</code></pre>
+<div class="table-scroll"><table><thead><tr><th scope="col">Tarea</th><th scope="col">Máquina virtual propia</th><th scope="col">Tu imagen en Cloud Run</th><th scope="col">Hoja de cálculo</th></tr></thead><tbody><tr><td>Mantener el equipo físico</td><td>Google</td><td>Google</td><td>Google</td></tr><tr><td>Actualizar el sistema de la máquina que ejecuta el trabajo</td><td>Universidad en su VM</td><td>Google en la plataforma</td><td>Google</td></tr><tr><td>Corregir el programa</td><td>Universidad</td><td>Universidad</td><td>Google mantiene la aplicación</td></tr><tr><td>Corregir la suma que escribiste</td><td>Universidad</td><td>Universidad</td><td>Universidad corrige su fórmula</td></tr><tr><td>Decidir a quién compartir datos</td><td>Universidad</td><td>Universidad</td><td>Universidad</td></tr></tbody></table></div>
+<p>Puedes combinar las opciones. Una hoja puede enviar datos a un programa propio mediante una <strong>API</strong> (interfaz de programación de aplicaciones, el acuerdo para pedir una operación y recibir su respuesta). La hoja sigue siendo una aplicación terminada y el programa que calcula los totales tiene su propio reparto de responsabilidades.</p>
+<p>Si después añades un modelo de <strong>inteligencia artificial</strong> (IA, un sistema capaz de realizar tareas como redactar un resumen a partir de ejemplos aprendidos), separa otra vez las tareas. Tu programa calcula $10 y decide qué datos puede enviar. El modelo podría redactar una frase. Comprueba la frase contra el cálculo y conserva la decisión de acceso en la aplicación.</p>
+<h2 id="laboratorio">7. Práctica · Detecta el error</h2>
+<p>Vas a simular tres repartos de trabajo en tu computadora. No necesitas cuenta en la nube. Descarga el archivo comprimido ZIP y extrae su contenido. Incluye una guía y un programa para Python 3, la herramienta que interpreta las instrucciones del archivo.</p>
+<div class="practice"><a class="action" href="../descargas/03-modelos-servicio.zip" download>Descargar la guía y el programa (.zip)</a></div>
+<ol>
+<li>Antes de ejecutar, anota quién actualizaría el sistema operativo y quién corregiría el total de $6 en cada alternativa.</li>
+<li>Abre una terminal (ventana para escribir órdenes) en la carpeta extraída. Ejecuta <code>python3 demo.py</code>. Compara tus predicciones con los resultados y localiza el gasto omitido.</li>
+<li>Ejecuta <code>python3 demo.py --minimo 1</code>. Compara las copias preparadas durante el periodo sin uso. Explica qué dato adicional necesitarías para estimar un coste real.</li>
+<li>Conserva tu tabla y una recomendación. Si mañana exigen instalar un componente dentro del sistema operativo de la máquina, revisa si tu propuesta lo permite.</li>
+</ol>
+<h2 id="seccion-9">8. Conclusión</h2>
+<p>La misma suma de $10 puede hacerse en una máquina virtual administrada por la universidad, en un programa que ejecuta Cloud Run o en una hoja lista para usar. Con IaaS administras el sistema de tu máquina. Con PaaS te concentras en el programa y en lo que incluyes con él. Con SaaS utilizas la aplicación del proveedor y respondes por tus fórmulas, datos y permisos.</p>
+<p>En la ejecución serverless el proveedor mantiene los servidores. Tú todavía decides cómo debe funcionar tu programa y revisas los resultados. Para elegir, empieza por la modificación que realmente necesitas y comprueba si el servicio permite hacerla.</p>
+<p>En la <strong>lección 04</strong> seguiremos el informe desde Ecuador. Aunque Google mantenga el equipo, ¿qué pasa si el lugar donde se ejecuta el programa deja de responder? Estudiaremos cómo la ubicación afecta al tiempo de espera y a la posibilidad de seguir trabajando.</p>
+<h2 id="seccion-10">Cuestionario · 20 preguntas</h2>
+<p>Dificultad alta. Elige una de las cinco opciones en cada caso. Solo una es correcta. Cada acierto vale un punto. Al terminar podrás revisar tus respuestas y la explicación de cada caso.</p>
+<form class="quiz" autocomplete="off">
+<div class="quiz-score" role="status" tabindex="-1"></div>
+<fieldset data-key="B">
+<legend><span>Pregunta 1 de 20</span>Una aplicación exige instalar un componente en el sistema operativo de la máquina. El equipo acepta mantenerlo, pero no comprar equipos físicos. ¿Qué opción satisface ambos requisitos sin rediseñarla?</legend>
+<label><input type="radio" name="p1" value="A" required><span><b>A.</b> Empaquetar el programa en Cloud Run y solicitar que el equipo pueda cambiar el sistema de la máquina.</span></label>
+<label><input type="radio" name="p1" value="B" required><span><b>B.</b> Administrar una máquina virtual en Compute Engine.</span></label>
+<label><input type="radio" name="p1" value="C" required><span><b>C.</b> Alquilar una máquina cuyo contrato reserva la instalación de componentes al proveedor.</span></label>
+<label><input type="radio" name="p1" value="D" required><span><b>D.</b> Entregar una imagen que presupone control del sistema del servidor de Cloud Run.</span></label>
+<label><input type="radio" name="p1" value="E" required><span><b>E.</b> Contratar una aplicación terminada que solo permite ajustar los datos de entrada.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> La máquina virtual permite administrar el sistema operativo propio. Entregar una imagen a la plataforma no otorga control del sistema anfitrión.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 2 de 20</span>Dos departamentos usan la misma nube pública. Uno administra el sistema de su máquina y el otro solo edita fórmulas en una hoja terminada. ¿Qué varía entre los casos?</legend>
+<label><input type="radio" name="p2" value="A" required><span><b>A.</b> El despliegue, de privado a público.</span></label>
+<label><input type="radio" name="p2" value="B" required><span><b>B.</b> La cantidad de proveedores, de uno a dos.</span></label>
+<label><input type="radio" name="p2" value="C" required><span><b>C.</b> La propiedad de los equipos físicos, de la universidad a Google.</span></label>
+<label><input type="radio" name="p2" value="D" required><span><b>D.</b> Solo el número de cuentas autorizadas.</span></label>
+<label><input type="radio" name="p2" value="E" required><span><b>E.</b> El modelo de servicio, de IaaS a SaaS.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> La infraestructura se ofrece al mismo público. Cambia el producto recibido y el trabajo que conserva el cliente.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 3 de 20</span>La oficina incorpora a su propia imagen una biblioteca que lee importes. La biblioteca omite decimales y el servidor físico funciona bien. ¿Qué acción soluciona el origen del error en Cloud Run?</legend>
+<label><input type="radio" name="p3" value="A" required><span><b>A.</b> Corregir la biblioteca incluida, crear otra imagen y ponerla en uso.</span></label>
+<label><input type="radio" name="p3" value="B" required><span><b>B.</b> Aumentar las copias que usan la imagen actual.</span></label>
+<label><input type="radio" name="p3" value="C" required><span><b>C.</b> Solicitar una actualización del equipo físico a Google.</span></label>
+<label><input type="radio" name="p3" value="D" required><span><b>D.</b> Fijar en uno el mínimo de instancias.</span></label>
+<label><input type="radio" name="p3" value="E" required><span><b>E.</b> Volver a ejecutar la misma imagen con menos usuarios.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> Todas las copias de la imagen original conservan el mismo defecto. Quien empaquetó la biblioteca controla esa corrección.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 4 de 20</span>Una hoja suma correctamente el intervalo indicado, pero ese intervalo termina antes de la fila del café. ¿A quién corresponde la primera corrección y por qué?</legend>
+<label><input type="radio" name="p4" value="A" required><span><b>A.</b> Al proveedor, porque ejecuta la operación aritmética.</span></label>
+<label><input type="radio" name="p4" value="B" required><span><b>B.</b> A quien definió la fórmula, porque eligió las filas.</span></label>
+<label><input type="radio" name="p4" value="C" required><span><b>C.</b> Al proveedor, porque la hoja pertenece al modelo SaaS.</span></label>
+<label><input type="radio" name="p4" value="D" required><span><b>D.</b> A quien mantiene el sistema operativo, porque faltan datos en el total.</span></label>
+<label><input type="radio" name="p4" value="E" required><span><b>E.</b> A quien concede acceso a la hoja, porque la suma vale menos de lo esperado.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> La operación respeta la fórmula suministrada. La selección de filas pertenece al uso que hace la universidad de la aplicación.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 5 de 20</span>Un equipo usa una máquina virtual y programa actualizaciones automáticas del sistema que instaló. ¿Qué evidencia justificaría reclasificar el servicio como plataforma administrada?</legend>
+<label><input type="radio" name="p5" value="A" required><span><b>A.</b> Que una orden se ejecute cada noche sin intervención humana.</span></label>
+<label><input type="radio" name="p5" value="B" required><span><b>B.</b> Que las actualizaciones tarden menos de un minuto.</span></label>
+<label><input type="radio" name="p5" value="C" required><span><b>C.</b> Que el proveedor sustituya los discos físicos averiados.</span></label>
+<label><input type="radio" name="p5" value="D" required><span><b>D.</b> Que el equipo deje de entrar en la máquina durante un mes.</span></label>
+<label><input type="radio" name="p5" value="E" required><span><b>E.</b> Que el proveedor asuma el entorno de ejecución y el equipo entregue su aplicación en lugar de mantener la máquina.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> Automatizar una obligación propia no cambia el reparto. Lo decisivo es qué entorno se recibe y quién responde por mantenerlo.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 6 de 20</span>Una aplicación en Cloud Run conserva una instancia durante horas sin tráfico. ¿Qué inferencia se puede defender con lo estudiado?</legend>
+<label><input type="radio" name="p6" value="A" required><span><b>A.</b> Un mínimo configurado de una es compatible con la ejecución serverless.</span></label>
+<label><input type="radio" name="p6" value="B" required><span><b>B.</b> El equipo administra necesariamente el sistema del servidor.</span></label>
+<label><input type="radio" name="p6" value="C" required><span><b>C.</b> La aplicación dejó de ejecutar código propio y pasó a SaaS.</span></label>
+<label><input type="radio" name="p6" value="D" required><span><b>D.</b> La plataforma ha dejado de usar servidores compartidos.</span></label>
+<label><input type="radio" name="p6" value="E" required><span><b>E.</b> La instancia demuestra que cada solicitud se cobra por separado.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> Mantener capacidad preparada es una opción de configuración. El proveedor sigue operando los servidores.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 7 de 20</span>Un servicio ha reducido sus instancias a cero. Los recibos siguen almacenados en otro servicio. ¿Qué conclusión económica es razonable sin consultar tarifas?</legend>
+<label><input type="radio" name="p7" value="A" required><span><b>A.</b> La factura total del proyecto será cero ese día.</span></label>
+<label><input type="radio" name="p7" value="B" required><span><b>B.</b> Hay que evaluar por separado la ejecución y el almacenamiento.</span></label>
+<label><input type="radio" name="p7" value="C" required><span><b>C.</b> El proveedor elimina los archivos tras la última solicitud.</span></label>
+<label><input type="radio" name="p7" value="D" required><span><b>D.</b> Una instancia con mínimo de uno costaría exactamente lo mismo.</span></label>
+<label><input type="radio" name="p7" value="E" required><span><b>E.</b> La reducción demuestra que ningún recurso sigue en uso.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> El número de copias describe solo la ejecución. Los archivos pueden seguir ocupando espacio facturable.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 8 de 20</span>Tras un periodo sin uso la primera solicitud tarda más que las nueve siguientes. ¿Qué prueba examina mejor si influye el arranque de una copia?</legend>
+<label><input type="radio" name="p8" value="A" required><span><b>A.</b> Comparar una solicitud grande con nueve pequeñas sin controlar el mínimo.</span></label>
+<label><input type="radio" name="p8" value="B" required><span><b>B.</b> Cambiar de aplicación y de proveedor en el mismo ensayo.</span></label>
+<label><input type="radio" name="p8" value="C" required><span><b>C.</b> Comparar únicamente el número total de facturas del mes.</span></label>
+<label><input type="radio" name="p8" value="D" required><span><b>D.</b> Repetir periodos iguales con mínimo cero y uno, manteniendo fijas las solicitudes.</span></label>
+<label><input type="radio" name="p8" value="E" required><span><b>E.</b> Medir una sola solicitud mientras hay varias copias activas.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> Cambiar el mínimo con periodos y entradas comparables ayuda a aislar la espera de inicio. Una observación aislada admite otras explicaciones.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 9 de 20</span>Una hoja terminada llama a un programa propio en Cloud Run para aplicar reglas de gastos. ¿Cómo describirías el conjunto sin perder responsabilidades?</legend>
+<label><input type="radio" name="p9" value="A" required><span><b>A.</b> SaaS en todo el recorrido porque se empieza desde una hoja.</span></label>
+<label><input type="radio" name="p9" value="B" required><span><b>B.</b> IaaS para ambos porque existen servidores físicos.</span></label>
+<label><input type="radio" name="p9" value="C" required><span><b>C.</b> SaaS en la hoja y una plataforma administrada para el programa propio.</span></label>
+<label><input type="radio" name="p9" value="D" required><span><b>D.</b> Una nube híbrida por el mero hecho de usar dos servicios.</span></label>
+<label><input type="radio" name="p9" value="E" required><span><b>E.</b> PaaS en ambos porque el usuario puede escribir fórmulas.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> La interfaz terminada y el programa creado por la universidad son componentes distintos. Dos productos no demuestran dos nubes.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 10 de 20</span>Dos versiones producen $6 en vez de $10. Una usa una hoja y otra un programa propio. ¿Qué comprobación discrimina mejor entre una omisión de entrada y un fallo de suma?</legend>
+<label><input type="radio" name="p10" value="A" required><span><b>A.</b> Verificar si ambas versiones pertenecen al mismo proveedor.</span></label>
+<label><input type="radio" name="p10" value="B" required><span><b>B.</b> Contar las instancias que había al calcular el informe.</span></label>
+<label><input type="radio" name="p10" value="C" required><span><b>C.</b> Comparar los registros que realmente recibe cada operación con los tres originales.</span></label>
+<label><input type="radio" name="p10" value="D" required><span><b>D.</b> Cambiar de máquina sin revisar las filas incluidas.</span></label>
+<label><input type="radio" name="p10" value="E" required><span><b>E.</b> Comparar solamente las dos cifras finales.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> Dos salidas iguales pueden tener causas distintas. Ver qué importes entraron en cada suma permite localizar la omisión.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 11 de 20</span>Finanzas solo necesita una lista editable y una suma. Quiere evitar mantener tanto un sistema operativo como un programa propio. ¿Qué elección reduce esas dos obligaciones y conserva el control sobre las filas?</legend>
+<label><input type="radio" name="p11" value="A" required><span><b>A.</b> Administrar una máquina virtual con una hoja desarrollada internamente.</span></label>
+<label><input type="radio" name="p11" value="B" required><span><b>B.</b> Empaquetar un programa de suma y entregarlo a Cloud Run.</span></label>
+<label><input type="radio" name="p11" value="C" required><span><b>C.</b> Usar una hoja terminada y configurar fórmula y permisos.</span></label>
+<label><input type="radio" name="p11" value="D" required><span><b>D.</b> Reescribir la lista como una API propia en una plataforma administrada.</span></label>
+<label><input type="radio" name="p11" value="E" required><span><b>E.</b> Instalar un programa personalizado y automatizar las actualizaciones de la máquina.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> Las demás opciones conservan el mantenimiento de código propio o del sistema operativo. Una aplicación terminada cubre la necesidad descrita.</p></details>
+</fieldset>
+<fieldset data-key="C">
+<legend><span>Pregunta 12 de 20</span>Una regla especial exige código propio, puede ejecutarse con el entorno disponible en la plataforma y el equipo no quiere mantener el sistema de una máquina. ¿Qué opción encaja mejor?</legend>
+<label><input type="radio" name="p12" value="A" required><span><b>A.</b> Asignar una máquina virtual a cada persona y actualizarla manualmente.</span></label>
+<label><input type="radio" name="p12" value="B" required><span><b>B.</b> Usar solo una hoja cuya fórmula no admite la regla.</span></label>
+<label><input type="radio" name="p12" value="C" required><span><b>C.</b> Entregar el código empaquetado a una plataforma como Cloud Run.</span></label>
+<label><input type="radio" name="p12" value="D" required><span><b>D.</b> Encargar a los usuarios mantener la máquina que aloja la regla.</span></label>
+<label><input type="radio" name="p12" value="E" required><span><b>E.</b> Utilizar el número mínimo de instancias como sustituto del código.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · C</strong> La plataforma admite la regla programada y asume los servidores. Se conserva la responsabilidad sobre el programa.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 13 de 20</span>La universidad entrega una imagen y el proveedor inicia cuatro copias a partir de ella. ¿Qué inventario representa el caso?</legend>
+<label><input type="radio" name="p13" value="A" required><span><b>A.</b> Cuatro imágenes distintas y una instancia.</span></label>
+<label><input type="radio" name="p13" value="B" required><span><b>B.</b> Cuatro máquinas virtuales administradas por la universidad con certeza.</span></label>
+<label><input type="radio" name="p13" value="C" required><span><b>C.</b> Una sola ejecución compartida por cuatro paquetes independientes.</span></label>
+<label><input type="radio" name="p13" value="D" required><span><b>D.</b> Una imagen y cuatro instancias en ejecución.</span></label>
+<label><input type="radio" name="p13" value="E" required><span><b>E.</b> Una imagen y una sola instancia por ser el mismo código.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> La imagen es el paquete de partida. El número de ejecuciones simultáneas puede ser mayor que el número de paquetes.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 14 de 20</span>El equipo publica una imagen corregida, pero las solicitudes siguen llegando al programa anterior. ¿Qué comprobación conecta la corrección con el resultado observado?</legend>
+<label><input type="radio" name="p14" value="A" required><span><b>A.</b> Confirmar qué versión se está ejecutando al atender las solicitudes.</span></label>
+<label><input type="radio" name="p14" value="B" required><span><b>B.</b> Verificar solo que existe el archivo de la nueva imagen.</span></label>
+<label><input type="radio" name="p14" value="C" required><span><b>C.</b> Aumentar la memoria de las copias anteriores.</span></label>
+<label><input type="radio" name="p14" value="D" required><span><b>D.</b> Eliminar el permiso de lectura del informe anterior.</span></label>
+<label><input type="radio" name="p14" value="E" required><span><b>E.</b> Confirmar únicamente que la nueva imagen ocupa menos espacio.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> Crear el paquete y ejecutar ese paquete son pasos diferentes. El resultado depende de la versión que atiende el trabajo.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 15 de 20</span>En una aplicación administrada por el proveedor, un usuario comparte los recibos con todo el departamento por error. ¿Qué intervención aborda directamente la causa?</legend>
+<label><input type="radio" name="p15" value="A" required><span><b>A.</b> Trasladar la hoja a otra aplicación con la misma lista de lectores.</span></label>
+<label><input type="radio" name="p15" value="B" required><span><b>B.</b> Actualizar el sistema operativo del proveedor.</span></label>
+<label><input type="radio" name="p15" value="C" required><span><b>C.</b> Mantener una instancia adicional durante el día.</span></label>
+<label><input type="radio" name="p15" value="D" required><span><b>D.</b> Cambiar la fórmula para que muestre solo el total en otra pestaña.</span></label>
+<label><input type="radio" name="p15" value="E" required><span><b>E.</b> Revisar los destinatarios y corregir los permisos del archivo.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> El equipo decide con quién comparte. Cambiar el servicio sin cambiar el acceso deja el mismo problema.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 16 de 20</span>El programa determinó que el total es $10, pero el resumen generado dice $12. ¿Qué medida separa correctamente cálculo y redacción?</legend>
+<label><input type="radio" name="p16" value="A" required><span><b>A.</b> Aceptar la cifra del modelo porque se ejecuta en una plataforma administrada.</span></label>
+<label><input type="radio" name="p16" value="B" required><span><b>B.</b> Sustituir la suma por el texto de la última solicitud.</span></label>
+<label><input type="radio" name="p16" value="C" required><span><b>C.</b> Aumentar las copias del programa para que el modelo obtenga el total correcto.</span></label>
+<label><input type="radio" name="p16" value="D" required><span><b>D.</b> Comparar la cifra redactada con la suma comprobada antes de mostrarla.</span></label>
+<label><input type="radio" name="p16" value="E" required><span><b>E.</b> Cambiar a una máquina virtual manteniendo el mismo texto incorrecto.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> La redacción es una tarea distinta. El cálculo verificable sirve de referencia para detectar la discrepancia.</p></details>
+</fieldset>
+<fieldset data-key="D">
+<legend><span>Pregunta 17 de 20</span>Una empresa ofrece una aplicación terminada que internamente ejecuta su código en una plataforma. ¿Cómo se clasifica el servicio desde cada relación contractual?</legend>
+<label><input type="radio" name="p17" value="A" required><span><b>A.</b> Los dos consumen IaaS porque existe equipo físico.</span></label>
+<label><input type="radio" name="p17" value="B" required><span><b>B.</b> El usuario recibe PaaS porque la empresa escribió el programa.</span></label>
+<label><input type="radio" name="p17" value="C" required><span><b>C.</b> La empresa consume SaaS porque el usuario no instala nada.</span></label>
+<label><input type="radio" name="p17" value="D" required><span><b>D.</b> La empresa consume PaaS y su usuario recibe SaaS.</span></label>
+<label><input type="radio" name="p17" value="E" required><span><b>E.</b> Ambos administran el sistema operativo de la plataforma.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · D</strong> Cada relación tiene un consumidor diferente. Uno entrega código y el otro utiliza el producto final.</p></details>
+</fieldset>
+<fieldset data-key="B">
+<legend><span>Pregunta 18 de 20</span>Una máquina y una plataforma ejecutan el mismo programa de gastos. ¿Qué tarea cambia de responsable al pasar de la VM propia a Cloud Run con imagen propia?</legend>
+<label><input type="radio" name="p18" value="A" required><span><b>A.</b> Decidir si se incluye el café en el informe.</span></label>
+<label><input type="radio" name="p18" value="B" required><span><b>B.</b> Mantener el sistema operativo del servidor que ejecuta el trabajo.</span></label>
+<label><input type="radio" name="p18" value="C" required><span><b>C.</b> Revisar los destinatarios autorizados de los recibos.</span></label>
+<label><input type="radio" name="p18" value="D" required><span><b>D.</b> Corregir una biblioteca incluida por el equipo en su paquete.</span></label>
+<label><input type="radio" name="p18" value="E" required><span><b>E.</b> Comprobar que el resultado cumple la regla de Finanzas.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · B</strong> Google opera el sistema de la plataforma. Las reglas, permisos y componentes que aporta la universidad continúan bajo su control.</p></details>
+</fieldset>
+<fieldset data-key="A">
+<legend><span>Pregunta 19 de 20</span>Durante un pico, todas las solicitudes nuevas llegan en el mismo segundo. ¿Qué dato falta para asegurar que se atenderán sin espera aunque haya ajuste automático?</legend>
+<label><input type="radio" name="p19" value="A" required><span><b>A.</b> Cuánto tarda en estar lista la capacidad necesaria y qué límites tiene.</span></label>
+<label><input type="radio" name="p19" value="B" required><span><b>B.</b> Qué equipo mantiene el sistema operativo subyacente.</span></label>
+<label><input type="radio" name="p19" value="C" required><span><b>C.</b> Si todo el trabajo cabe en el espacio reservado para archivos.</span></label>
+<label><input type="radio" name="p19" value="D" required><span><b>D.</b> El consumo acumulado de almacenamiento durante el pico.</span></label>
+<label><input type="radio" name="p19" value="E" required><span><b>E.</b> Si el número de solicitudes del día anterior fue mayor.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · A</strong> El ajuste automático tiene tiempos y límites. El total de otro día no describe cuánto trabajo puede absorber el servicio en ese segundo.</p></details>
+</fieldset>
+<fieldset data-key="E">
+<legend><span>Pregunta 20 de 20</span>En la práctica se cambia el mínimo de cero a uno sin modificar los gastos. ¿Qué resultado permite atribuir el problema de $6 a la selección de filas y no a la capacidad?</legend>
+<label><input type="radio" name="p20" value="A" required><span><b>A.</b> Con mínimo uno el total sube a $10 sin cambiar las filas.</span></label>
+<label><input type="radio" name="p20" value="B" required><span><b>B.</b> El mínimo cero impide considerar todos los gastos incluso al ejecutar la suma.</span></label>
+<label><input type="radio" name="p20" value="C" required><span><b>C.</b> La cifra aumenta en la misma proporción que la capacidad preparada, sin cambiar las filas.</span></label>
+<label><input type="radio" name="p20" value="D" required><span><b>D.</b> Ambos mínimos producen $10 aunque se excluya el café.</span></label>
+<label><input type="radio" name="p20" value="E" required><span><b>E.</b> En ambos casos se obtienen $6 al omitir el café y $10 al incluirlo.</span></label>
+<details><summary>Ver explicación</summary>
+<p><strong>Respuesta correcta · E</strong> La suma depende de los importes seleccionados. El mínimo solo modifica la capacidad preparada en el ejemplo.</p></details>
+</fieldset>
+<div class="quiz-actions" hidden>
+<button type="button" class="button" data-prev>Anterior</button>
+<button type="button" class="button primary" data-next>Siguiente</button>
+<button type="button" class="button primary" data-retry hidden>Volver a intentar</button>
+</div>
+</form>
+<h2 id="seccion-11">Fuentes oficiales</h2>
+<p>Consultadas el 01/01/2027. Referencia conceptual de 2011 y documentación de productos disponible en la fecha de consulta. El ejercicio es una simulación local sin conexión a servicios de Google.</p>
+<ul>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf">Instituto Nacional de Estándares y Tecnología de Estados Unidos, publicación 800-145, modelos de servicio y despliegue</a></li>
+<li><a href="https://cloud.google.com/learn/paas-vs-iaas-vs-saas?hl=es-419">Google Cloud, comparación de modelos de servicio</a></li>
+<li><a href="https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate">Google Cloud, reparto de responsabilidades</a></li>
+<li><a href="https://docs.cloud.google.com/compute/docs/overview">Google Cloud, máquinas virtuales en Compute Engine</a></li>
+<li><a href="https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run">Google Cloud, ejecución y mínimo de instancias en Cloud Run</a></li>
+<li><a href="https://docs.cloud.google.com/run/docs/about-instance-autoscaling">Google Cloud, ajuste automático de instancias</a></li>
+<li><a href="https://workspace.google.com/products/sheets/">Google Workspace, Hojas de cálculo de Google</a></li>
+</ul></article>
+</div>
+<div class="shell pagination"><a class="text-button" href="02-modelos-nube.html"><svg class="back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Lección anterior</a><a class="button" href="../index.html#lecciones">Ver la ruta <svg class="right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</main>
+<footer class="shell">
+  <div><a href="https://epanchanaf.github.io/">Edgardo Panchana</a><p>Material educativo independiente, sin afiliación oficial con Google.</p></div>
+  <a class="text-button" href="#inicio">Volver arriba <svg class="up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</body>
+</html>
